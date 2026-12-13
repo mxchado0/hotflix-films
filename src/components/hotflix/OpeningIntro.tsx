@@ -25,7 +25,7 @@ export function OpeningIntro({ onReveal }: { onReveal: () => void }) {
   }, [onReveal]);
 
   useEffect(() => {
-    if (phase !== "playing") return;
+    if (phase !== "playing") return undefined;
     const audio = audioRef.current;
     if (audio) {
       audio.muted = false;
@@ -41,6 +41,7 @@ export function OpeningIntro({ onReveal }: { onReveal: () => void }) {
       });
       return () => events.forEach((e) => window.removeEventListener(e, retry, true));
     }
+    return undefined;
   }, [phase]);
 
   useEffect(() => {
