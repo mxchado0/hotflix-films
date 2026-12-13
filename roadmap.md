@@ -1,0 +1,12 @@
+# Tarefas
+
+- [x] Manter a abertura animada do “N” antes da página principal.
+- [x] Adaptar a página inicial do repositório enviado como a página principal do site.
+- [x] Conectar catálogo, busca, detalhes e Minha lista.
+- [x] Verificar a navegação e a apresentação no navegador.
+- [x] Trocar todos os textos “Netflix” por “HOTFLIX”, mantendo o estilo da letra da abertura.
+- [x] Criar uma transição fluida entre a abertura e a página principal.
+- [x] Adicionar animações limpas às páginas, cartões, menus e rolagem.
+- [x] Verificar o movimento no computador, no celular e com movimento reduzido.
+- [x] Trocar o logo em cima do vídeo pelo logo MEGAN.
+- [x] Reescrever o texto do destaque sobre a jornada do ex-CLT.
