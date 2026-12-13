@@ -26,7 +26,7 @@ import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
 import top1 from "@/assets/catalog/top-one-cover.png.asset.json";
 import top2 from "@/assets/catalog/top-two-cover.png.asset.json";
 import top3 from "@/assets/catalog/top-three-cover.png.asset.json";
-import top4 from "@/assets/catalog/top-4.webp.asset.json";
+import top4 from "@/assets/catalog/top-four-cover.png.asset.json";
 import top5 from "@/assets/catalog/top-5.webp.asset.json";
 import top6 from "@/assets/catalog/top-6.webp.asset.json";
 import top7 from "@/assets/catalog/top-7.webp.asset.json";
