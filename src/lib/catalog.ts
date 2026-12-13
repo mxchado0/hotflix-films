@@ -342,7 +342,7 @@ export const series: CatalogTitle[] = [
   },
   {
     id: "lucifer",
-    title: "Lúcifer",
+    title: "Ela é tão real que quase..",
     type: "serie",
     year: 2021,
     duration: "6 temporadas",
@@ -350,7 +350,7 @@ export const series: CatalogTitle[] = [
     age: "14",
     image: lucifer.url,
     poster: top2.url,
-    description: "Entediado com a vida nas trevas, o diabo se muda para Los Angeles, abre um piano-bar e ajuda uma investigadora de assassinatos.",
+    description: "É tão facil fazer dinheiro com HOT que parece até mentira!",
     cast: "Tom Ellis, Lauren German, Kevin Alejandro",
     genres: ["Drama", "Policial", "Fantasia"],
     moods: ["Irreverente", "Empolgante"],
