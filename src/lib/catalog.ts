@@ -17,10 +17,7 @@ import top1 from "@/assets/catalog/top-one-portrait.png.asset.json";
 import top2 from "@/assets/catalog/top-two-portrait.png.asset.json";
 import top3 from "@/assets/catalog/top-three-portrait.png.asset.json";
 import top4 from "@/assets/catalog/top-four-portrait.png.asset.json";
-import top5 from "@/assets/catalog/top-5.webp.asset.json";
-import top6 from "@/assets/catalog/top-6.webp.asset.json";
 import top7 from "@/assets/catalog/top-7.webp.asset.json";
-import top8 from "@/assets/catalog/top-8.webp.asset.json";
 
 export type TitleType = "filme" | "serie";
 
@@ -323,38 +320,6 @@ const extraTopTitles: CatalogTitle[] = [
     language: "Espanhol",
   },
   {
-    id: "cobra-kai",
-    title: "Cobra Kai",
-    type: "serie",
-    year: 2022,
-    duration: "6 temporadas",
-    match: 97,
-    age: "14",
-    image: top5.url,
-    poster: top5.url,
-    description: "Décadas após o torneio que mudou suas vidas, Johnny e Daniel reacendem sua rivalidade dentro e fora do dojô.",
-    cast: "Ralph Macchio, William Zabka, Xolo Maridueña",
-    genres: ["Ação", "Drama", "Comédia"],
-    moods: ["Empolgante", "Nostálgico"],
-    language: "Inglês",
-  },
-  {
-    id: "elite",
-    title: "Elite",
-    type: "serie",
-    year: 2024,
-    duration: "8 temporadas",
-    match: 89,
-    age: "16",
-    image: top6.url,
-    poster: top6.url,
-    description: "Na escola particular mais exclusiva da Espanha, o confronto entre alunos ricos e bolsistas leva a conflitos, paixões e crimes.",
-    cast: "Itzan Escamilla, Miguel Bernardeau, Arón Piper",
-    genres: ["Drama", "Teen", "Suspense"],
-    moods: ["Tenso", "Escandaloso"],
-    language: "Espanhol",
-  },
-  {
     id: "transformers-war-for-cybertron",
     title: "Transformers: War for Cybertron",
     type: "serie",
@@ -370,22 +335,6 @@ const extraTopTitles: CatalogTitle[] = [
     moods: ["Épico", "Empolgante"],
     language: "Inglês",
   },
-  {
-    id: "the-umbrella-academy",
-    title: "The Umbrella Academy",
-    type: "serie",
-    year: 2024,
-    duration: "4 temporadas",
-    match: 95,
-    age: "16",
-    image: top8.url,
-    poster: top8.url,
-    description: "Irmãos adotivos com poderes extraordinários se reencontram para desvendar a morte do pai e impedir sucessivos apocalipses.",
-    cast: "Elliot Page, Tom Hopper, David Castañeda",
-    genres: ["Ficção científica", "Ação", "Baseada em HQ"],
-    moods: ["Excêntrico", "Empolgante"],
-    language: "Inglês",
-  },
 ];
 
 export const catalog = [...movies, ...series, ...extraTopTitles];
@@ -394,12 +343,9 @@ export const topTenIds = [
   "lucifer",
   "haunted-america-latina",
   "quem-matou-sara",
-  "cobra-kai",
-  "elite",
-  "transformers-war-for-cybertron",
-  "the-umbrella-academy",
 ];
 export const topTen = topTenIds.map((id) => catalog.find((item) => item.id === id)!).filter(Boolean);
+export const lockedTopTenCount = 4;
 
 export function getTitle(id: string) {
   return catalog.find((item) => item.id === id);

@@ -12,13 +12,22 @@ describe("Catálogo", () => {
     ["la-casa-de-papel", "La Casa de Papel"],
     ["one-punch-man", "One-Punch Man"],
     ["velozes-e-furiosos", "Velozes e Furiosos"],
+    ["voce", "Você"],
+    ["cobra-kai", "Cobra Kai"],
+    ["the-umbrella-academy", "The Umbrella Academy"],
   ])("remove %s das listas, da busca e dos detalhes", (id, title) => {
     expect([...movies, ...series, ...catalog].some((item) => item.id === id)).toBe(false);
     expect(getTitle(id)).toBeUndefined();
     expect(searchCatalog(title)).toEqual([]);
   });
 
-  it("preserva o título renomeado da posição 2 enquanto aguarda confirmação", () => {
+  it("remove a série Elite mas mantém Tropa de Elite na busca", () => {
+    expect(getTitle("elite")).toBeUndefined();
+    expect(catalog.some((item) => item.id === "elite")).toBe(false);
+    expect(searchCatalog("Elite").map((item) => item.id)).toEqual(["tropa-de-elite"]);
+  });
+
+  it("preserva o título renomeado da posição 2", () => {
     expect(topTen[1]?.id).toBe("lucifer");
     expect(topTen[1]?.title).toBe("Ela é tão real que quase..");
   });
