@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Play, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { useCallback, useState } from "react";
+import { useMeganPlayback } from "@/hooks/use-megan-playback";
 import { MeganPlayer } from "@/components/hotflix/MeganPlayer";
 import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
@@ -32,8 +32,7 @@ export const Route = createFileRoute("/titulo/$id")({
 
 function TitleDetailsPage() {
   const { id } = Route.useParams();
-  const [playing, setPlaying] = useState(false);
-  const closePlayer = useCallback(() => setPlaying(false), []);
+  const { playing, containerRef, openPlayer, closePlayer } = useMeganPlayback();
   const item = getTitle(id)!;
   const { has, toggle } = useMyList();
   const saved = has(id);
@@ -53,7 +52,7 @@ function TitleDetailsPage() {
             {item.year > 0 && <span>{item.year}</span>}<span>{item.duration}</span><span className="border border-muted-foreground px-1.5 text-xs">HD</span><span className="border border-muted-foreground px-2 py-0.5">{item.age}</span>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
-            <button onClick={() => item.id === "jogos-mortais" ? setPlaying(true) : toast.info("O vídeo deste título não está incluído neste catálogo de demonstração.")} className="inline-flex items-center gap-2 rounded-sm bg-foreground px-7 py-3 font-bold text-background hover:bg-muted-foreground"><Play className="fill-current" size={21} /> Assistir</button>
+            <button onClick={() => item.id === "jogos-mortais" ? openPlayer() : toast.info("O vídeo deste título não está incluído neste catálogo de demonstração.")} className="inline-flex items-center gap-2 rounded-sm bg-foreground px-7 py-3 font-bold text-background hover:bg-muted-foreground"><Play className="fill-current" size={21} /> Assistir</button>
             <button onClick={() => { const added = toggle(id); toast.success(added ? "Adicionado à Minha lista" : "Removido da Minha lista"); }} className="inline-flex items-center gap-2 rounded-sm bg-secondary/85 px-6 py-3 font-semibold text-secondary-foreground hover:bg-secondary">{saved ? <Check size={21} /> : <Plus size={21} />} {saved ? "Na minha lista" : "Minha lista"}</button>
           </div>
         </div>
@@ -72,7 +71,7 @@ function TitleDetailsPage() {
         </div>
       </section>
       <TitleRow title="Títulos semelhantes" items={related} />
-      {playing && <MeganPlayer onClose={closePlayer} />}
+      {playing && <MeganPlayer onClose={closePlayer} containerRef={containerRef} />}
     </main>
   );
 }

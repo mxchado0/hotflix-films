@@ -19,3 +19,4 @@
 - [x] Usar o vídeo Vimeo enviado em Assistir no início e nos detalhes de Megan O Começo; verificar abertura, fechamento e tamanho da janela no navegador.
 - [ ] Confirmar reprodução real do Vimeo: o serviço retornou HTTP 401 na conferência; depende de o vídeo permitir reprodução incorporada.
 - [x] Remover Ativar som da abertura e conferir a tentativa automática com áudio ativado.
+- [x] Restaurar escrita HOTFLIX e ajustar reprodução em tela cheia com controles sem engrenagem ou legendas; conferir tela cheia real e controles com Vimeo simulado no navegador.

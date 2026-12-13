@@ -33,7 +33,9 @@ use the editor.
 - Encode uploaded background footage as H.264 MP4 with faststart and baked-in fades, keeping looping playback compatible across browsers.
 - Keep automatic opening playback in OpeningIntro after hydration with unmuted audio at full volume and no sound-activation button; browser autoplay rejection must not interrupt the animation.
 - Keep opening-visit state in OpeningVisitProvider above the keyed route frame so home navigation does not restart the intro and SSR requests stay isolated.
-- Render the uploaded home wordmark from its asset pointer in Navbar only on the home path, preserving its aspect ratio and the existing home link.
+- Render HotflixLogo text in Navbar on all paths, preserving the home link and consistent branding.
 - Keep the featured catalog record's legacy ID stable while presenting its updated identity across catalog, details and playback, so existing links and saved-list entries remain valid.
 - Use the uploaded featured cover pointer with a presentation-only brightness filter, preserving the original image.
 - Share MeganPlayer between home and featured details, mounting the Vimeo iframe only after Assistir is clicked to preserve the existing playback window and avoid preloading external media.
+- Use useMeganPlayback to mount and request container fullscreen synchronously in the click gesture; keep full-viewport playback as the fallback when fullscreen is denied.
+- Load Vimeo SDK only in MeganPlayer's effect and use chromeless Vimeo with local playback controls, so settings and captions controls never appear.

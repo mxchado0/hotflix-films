@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Info, Play, RotateCcw } from "lucide-react";
 import { useCallback, useState } from "react";
 import { MeganPlayer } from "@/components/hotflix/MeganPlayer";
+import { useMeganPlayback } from "@/hooks/use-megan-playback";
 import { OpeningIntro } from "@/components/hotflix/OpeningIntro";
 import { useOpeningVisit } from "@/hooks/use-opening-visit";
 import meganLogo from "@/assets/catalog/megan-logo.png.asset.json";
@@ -31,14 +32,13 @@ function Index() {
   const [showIntro, setShowIntro] = useState(!entered);
   const [introCovered, setIntroCovered] = useState(!entered);
   const [introKey, setIntroKey] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const { playing, containerRef, openPlayer, closePlayer } = useMeganPlayback();
 
   const revealSite = useCallback(() => {
     markEntered();
     setIntroCovered(false);
   }, [markEntered]);
 
-  const closePlayer = useCallback(() => setPlaying(false), []);
 
   function replayIntro() {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -66,7 +66,7 @@ function Index() {
               Acompanhe uma jornada de um ex-CLT que largou tudo para viver do digital, depois de tentar todos os caminhos descobriu o nicho hot e hoje fatura 1K por dia com modelos de IA.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button onClick={() => setPlaying(true)} className="inline-flex items-center gap-3 rounded-sm bg-foreground px-6 py-3 text-base font-bold text-background transition-colors hover:bg-muted-foreground md:px-8 md:text-lg">
+              <button onClick={openPlayer} className="inline-flex items-center gap-3 rounded-sm bg-foreground px-6 py-3 text-base font-bold text-background transition-colors hover:bg-muted-foreground md:px-8 md:text-lg">
                 <Play className="fill-current" size={24} /> Assistir
               </button>
               <Link to="/titulo/$id" params={{ id: "jogos-mortais" }} className="inline-flex items-center gap-3 rounded-sm bg-secondary/80 px-6 py-3 text-base font-bold text-secondary-foreground backdrop-blur-sm transition-colors hover:bg-secondary md:px-8 md:text-lg">
@@ -88,7 +88,7 @@ function Index() {
         </div>
       </div>
 
-      {playing && <MeganPlayer onClose={closePlayer} />}
+      {playing && <MeganPlayer onClose={closePlayer} containerRef={containerRef} />}
     </main>
   );
 }

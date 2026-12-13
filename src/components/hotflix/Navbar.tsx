@@ -3,7 +3,6 @@ import { Bell, ChevronDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { HotflixLogo } from "@/components/hotflix/HotflixLogo";
 import profile from "@/assets/catalog/perfil.webp.asset.json";
-import homeLogo from "@/assets/hotflix-logo-3d.png.asset.json";
 
 const links = [
   { to: "/", label: "Início" },
@@ -51,11 +50,7 @@ export function Navbar() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <Link to="/" aria-label="HOTFLIX — Início" className="shrink-0">
-          {location.pathname === "/" ? (
-            <img src={homeLogo.url} alt="HOTFLIX" width={1920} height={649} fetchPriority="high" className="block h-auto w-28 object-contain md:w-36" />
-          ) : (
-            <HotflixLogo className="text-[34px] md:text-[38px]" />
-          )}
+          <HotflixLogo className="text-[34px] md:text-[38px]" />
         </Link>
         <nav className="hidden items-center gap-5 md:flex" aria-label="Navegação principal">
           {links.map((link) => {
