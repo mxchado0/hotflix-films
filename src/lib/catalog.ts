@@ -436,7 +436,7 @@ export const series: CatalogTitle[] = [
 const extraTopTitles: CatalogTitle[] = [
   {
     id: "luis-miguel",
-    title: "Luis Miguel: A Série",
+    title: "Modelo Hot",
     type: "serie",
     year: 2021,
     duration: "3 temporadas",
@@ -444,7 +444,7 @@ const extraTopTitles: CatalogTitle[] = [
     age: "14",
     image: top1.url,
     poster: top1.url,
-    description: "A história da ascensão de Luis Miguel, os desafios de sua carreira internacional e os conflitos por trás do astro da música latina.",
+    description: "Aprenda a criar uma modelo com inteligência artificial, definir sua identidade e produzir conteúdo para escalar sua presença digital.",
     cast: "Diego Boneta, Óscar Jaenada, Camila Sodi",
     genres: ["Drama", "Biografia", "Música"],
     moods: ["Envolvente", "Emocionante"],
