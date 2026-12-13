@@ -20,3 +20,4 @@
 - [ ] Confirmar reprodução real do Vimeo: o serviço retornou HTTP 401 na conferência; depende de o vídeo permitir reprodução incorporada.
 - [x] Remover Ativar som da abertura e conferir a tentativa automática com áudio ativado.
 - [x] Restaurar escrita HOTFLIX e ajustar reprodução em tela cheia com controles sem engrenagem ou legendas; conferir tela cheia real e controles com Vimeo simulado no navegador.
+- [x] Trocar as miniaturas 1 a 4 na ordem enviada e conferir o Top 10, preservando capas dos detalhes e bloqueios.
