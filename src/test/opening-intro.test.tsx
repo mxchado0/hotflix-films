@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OpeningIntro } from "@/components/hotflix/OpeningIntro";
 
-describe("Abertura por clique", () => {
+describe("Abertura automática", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
@@ -10,17 +10,16 @@ describe("Abertura por clique", () => {
   });
   afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); });
 
-  it("fica esperando no H sem iniciar o áudio ou a animação", () => {
+  it("começa sem pedir clique no H", () => {
     render(<OpeningIntro onReveal={vi.fn()} />);
-    act(() => vi.advanceTimersByTime(10000));
-    expect(screen.getByTestId("opening-intro")).toHaveAttribute("data-phase", "waiting");
-    expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
+    expect(screen.getByTestId("opening-intro")).toHaveAttribute("data-phase", "playing");
+    expect(screen.queryByRole("button", { name: "Iniciar abertura" })).not.toBeInTheDocument();
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
   });
 
-  it("inicia áudio e animação juntos ao clicar no H e depois revela o site", () => {
+  it("solicita áudio automaticamente e depois revela o site", () => {
     const onReveal = vi.fn();
     render(<OpeningIntro onReveal={onReveal} />);
-    fireEvent.click(screen.getByRole("button", { name: "Iniciar abertura" }));
     expect(screen.getByTestId("opening-intro")).toHaveAttribute("data-phase", "playing");
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
     act(() => vi.advanceTimersByTime(5000));
@@ -29,11 +28,19 @@ describe("Abertura por clique", () => {
     expect(screen.queryByTestId("opening-intro")).not.toBeInTheDocument();
   });
 
-  it("permite pular a abertura sem tocar áudio", () => {
+  it("para o áudio ao pular a abertura", () => {
     const onReveal = vi.fn();
     render(<OpeningIntro onReveal={onReveal} />);
     fireEvent.click(screen.getByRole("button", { name: "Pular abertura" }));
     expect(onReveal).toHaveBeenCalledTimes(1);
-    expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  });
+
+  it("continua a animação quando o navegador bloqueia o som", async () => {
+    vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValue(new Error("NotAllowedError"));
+    render(<OpeningIntro onReveal={vi.fn()} />);
+    await act(async () => {});
+    expect(screen.getByTestId("opening-intro")).toHaveAttribute("data-phase", "playing");
+    expect(screen.getByRole("button", { name: "Ativar som" })).toBeInTheDocument();
   });
 });

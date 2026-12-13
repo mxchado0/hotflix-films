@@ -12,3 +12,4 @@
 - [x] Reescrever o texto do destaque sobre a jornada do ex-CLT.
 - [x] Iniciar a abertura ao clicar no H, tocar o áudio enviado e verificar clique, repetição e movimento reduzido.
 - [x] Impedir a repetição da abertura ao voltar por Início ou pelo logotipo e verificar a navegação.
+- [x] Remover o clique no H, iniciar a abertura automaticamente e verificar áudio permitido e bloqueado.
