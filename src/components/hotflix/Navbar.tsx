@@ -23,20 +23,27 @@ export function Navbar() {
   const [profileOpen, setProfileOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const profileButtonRef = useRef<HTMLButtonElement>(null);
+  const notificationsButtonRef = useRef<HTMLButtonElement>(null);
+
+  function closeMenus() {
+    setSearchOpen(false);
+    setMenuOpen(false);
+    setNotificationsOpen(false);
+    setProfileOpen(false);
+  }
 
   useEffect(() => {
-    const closeMenus = () => {
-      setSearchOpen(false);
-      setMenuOpen(false);
-      setNotificationsOpen(false);
-      setProfileOpen(false);
-    };
     const onPointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) closeMenus();
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (searchOpen) searchRef.current?.closest("form")?.querySelector("button")?.focus();
+        else if (menuOpen) menuButtonRef.current?.focus();
+        else if (profileOpen) profileButtonRef.current?.focus();
+        else if (notificationsOpen) notificationsButtonRef.current?.focus();
         closeMenus();
       }
     };
@@ -46,7 +53,11 @@ export function Navbar() {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [searchOpen]);
+  }, [searchOpen, menuOpen, profileOpen, notificationsOpen]);
+
+  useEffect(() => {
+    closeMenus();
+  }, [location.pathname, location.searchStr]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -69,9 +80,9 @@ export function Navbar() {
   }
 
   return (
-    <header ref={headerRef} className={`site-navbar fixed inset-x-0 top-0 z-40 ${scrolled || menuOpen || searchOpen || notificationsOpen || profileOpen ? "site-navbar--solid" : ""}`}>
+    <header ref={headerRef} onClickCapture={(event) => { if (event.target instanceof Element && event.target.closest("a")) closeMenus(); }} className={`site-navbar fixed inset-x-0 top-0 z-40 ${scrolled || menuOpen || searchOpen || notificationsOpen || profileOpen ? "site-navbar--solid" : ""}`}>
       <div className="flex h-[68px] items-center gap-3 px-4 md:px-12 lg:gap-5">
-        <button className="shrink-0 rounded-sm p-1 text-foreground lg:hidden" onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); setProfileOpen(false); setNotificationsOpen(false); }} aria-expanded={menuOpen} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
+        <button ref={menuButtonRef} className="shrink-0 rounded-sm p-1 text-foreground lg:hidden" onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); setProfileOpen(false); setNotificationsOpen(false); }} aria-expanded={menuOpen} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
           {menuOpen ? <X /> : <Menu />}
         </button>
         <Link to="/" aria-label="HOTFLIX — Início" className="shrink-0">
@@ -97,7 +108,7 @@ export function Navbar() {
             )}
           </form>
           <div className="relative hidden sm:block">
-            <button className="p-1 text-foreground" onClick={() => { setNotificationsOpen((open) => !open); setProfileOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Notificações" aria-expanded={notificationsOpen}>
+            <button ref={notificationsButtonRef} className="p-1 text-foreground" onClick={() => { setNotificationsOpen((open) => !open); setProfileOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Notificações" aria-expanded={notificationsOpen}>
               <Bell size={21} />
             </button>
             {notificationsOpen && (
@@ -113,7 +124,7 @@ export function Navbar() {
             )}
           </div>
           <div className="relative">
-            <button className="flex items-center gap-1" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Menu do perfil" aria-expanded={profileOpen}>
+            <button ref={profileButtonRef} className="flex items-center gap-1" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Menu do perfil" aria-expanded={profileOpen}>
               <img src={profile.url} alt="Perfil de Mateus" className="size-8 rounded-sm object-cover" />
               <ChevronDown size={14} className={`hidden transition-transform duration-500 sm:block ${profileOpen ? "rotate-180" : ""}`} />
             </button>
