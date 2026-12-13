@@ -10,7 +10,7 @@ import { useMyList } from "@/hooks/use-my-list";
 import luisMiguelCover from "@/assets/catalog/luis-miguel-details-cover.png.asset.json";
 import luciferCover from "@/assets/catalog/lucifer-details-cover.png.asset.json";
 import hauntedCover from "@/assets/catalog/haunted-details-cover.png.asset.json";
-import saraCover from "@/assets/catalog/sara-details-cover.png.asset.json";
+import saraCover from "@/assets/catalog/sara-details-trio.png.asset.json";
 
 const detailsCovers: Record<string, string> = {
   "luis-miguel": luisMiguelCover.url,
