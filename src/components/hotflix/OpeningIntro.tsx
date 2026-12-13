@@ -31,7 +31,15 @@ export function OpeningIntro({ onReveal }: { onReveal: () => void }) {
       audio.muted = false;
       audio.volume = 1;
       audio.currentTime = 0;
-      void audio.play().catch(() => {});
+      const events = ["pointerdown", "keydown", "touchstart"] as const;
+      const retry = () => {
+        events.forEach((e) => window.removeEventListener(e, retry, true));
+        if (audio.paused) void audio.play().catch(() => {});
+      };
+      void audio.play().catch(() => {
+        events.forEach((e) => window.addEventListener(e, retry, { capture: true, once: true }));
+      });
+      return () => events.forEach((e) => window.removeEventListener(e, retry, true));
     }
   }, [phase]);
 
