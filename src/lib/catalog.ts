@@ -23,7 +23,7 @@ import theFlash from "@/assets/catalog/serie-the-flash.webp.asset.json";
 import walkingDead from "@/assets/catalog/serie-the-walking-dead.webp.asset.json";
 import voce from "@/assets/catalog/serie-voce.webp.asset.json";
 import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
-import top1 from "@/assets/catalog/top-1.webp.asset.json";
+import top1 from "@/assets/catalog/top-one-cover.png.asset.json";
 import top2 from "@/assets/catalog/top-two-cover.png.asset.json";
 import top3 from "@/assets/catalog/top-3.webp.asset.json";
 import top4 from "@/assets/catalog/top-4.webp.asset.json";
