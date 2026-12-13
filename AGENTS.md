@@ -39,3 +39,4 @@ use the editor.
 - Share MeganPlayer between home and featured details, mounting the Vimeo iframe only after Assistir is clicked to preserve the existing playback window and avoid preloading external media.
 - Use useMeganPlayback to mount and request container fullscreen synchronously in the click gesture; keep full-viewport playback as the fallback when fullscreen is denied.
 - Load Vimeo SDK only in MeganPlayer's effect and use chromeless Vimeo with local playback controls, so settings and captions controls never appear.
+- Keep ranking-specific locks and cover overrides in TopTenRow, using native disabled buttons instead of links for locked positions so pointer and keyboard activation cannot navigate without changing the rest of the catalog.
