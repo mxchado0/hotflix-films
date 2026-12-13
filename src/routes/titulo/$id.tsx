@@ -9,7 +9,7 @@ import { catalog, getTitle } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
 import luisMiguelCover from "@/assets/catalog/modelo-hot-details-couple.png.asset.json";
 import luciferCover from "@/assets/catalog/lucifer-details-cover.png.asset.json";
-import hauntedCover from "@/assets/catalog/haunted-details-cover.png.asset.json";
+import hauntedCover from "@/assets/catalog/haunted-details-money.png.asset.json";
 import saraCover from "@/assets/catalog/sara-details-trio.png.asset.json";
 
 const detailsCovers: Record<string, string> = {
