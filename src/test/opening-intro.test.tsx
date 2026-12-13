@@ -15,6 +15,9 @@ describe("Abertura automática", () => {
     expect(screen.getByTestId("opening-intro")).toHaveAttribute("data-phase", "playing");
     expect(screen.queryByRole("button", { name: "Iniciar abertura" })).not.toBeInTheDocument();
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+    const audio = screen.getByTestId("opening-audio") as HTMLAudioElement;
+    expect(audio.muted).toBe(false);
+    expect(audio.volume).toBe(1);
   });
 
   it("solicita áudio automaticamente e depois revela o site", () => {
@@ -41,6 +44,6 @@ describe("Abertura automática", () => {
     render(<OpeningIntro onReveal={vi.fn()} />);
     await act(async () => {});
     expect(screen.getByTestId("opening-intro")).toHaveAttribute("data-phase", "playing");
-    expect(screen.getByRole("button", { name: "Ativar som" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ativar som" })).not.toBeInTheDocument();
   });
 });

@@ -31,7 +31,7 @@ use the editor.
 
 - Keep the site cursor as a native CSS image cursor with its hotspot aligned to the visible pointer tip, so clicks remain precise without a JavaScript overlay.
 - Encode uploaded background footage as H.264 MP4 with faststart and baked-in fades, keeping looping playback compatible across browsers.
-- Keep automatic opening playback in OpeningIntro after hydration, attempt audio with animation, and offer sound activation only when autoplay is blocked by the browser.
+- Keep automatic opening playback in OpeningIntro after hydration with unmuted audio at full volume and no sound-activation button; browser autoplay rejection must not interrupt the animation.
 - Keep opening-visit state in OpeningVisitProvider above the keyed route frame so home navigation does not restart the intro and SSR requests stay isolated.
 - Render the uploaded home wordmark from its asset pointer in Navbar only on the home path, preserving its aspect ratio and the existing home link.
 - Keep the featured catalog record's legacy ID stable while presenting its updated identity across catalog, details and playback, so existing links and saved-list entries remain valid.

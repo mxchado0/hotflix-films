@@ -18,3 +18,4 @@
 - [x] Atualizar a capa escurecida e a identidade de Megan O Começo em todo o catálogo; conferir detalhes, busca e navegação.
 - [x] Usar o vídeo Vimeo enviado em Assistir no início e nos detalhes de Megan O Começo; verificar abertura, fechamento e tamanho da janela no navegador.
 - [ ] Confirmar reprodução real do Vimeo: o serviço retornou HTTP 401 na conferência; depende de o vídeo permitir reprodução incorporada.
+- [x] Remover Ativar som da abertura e conferir a tentativa automática com áudio ativado.
