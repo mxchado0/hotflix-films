@@ -32,3 +32,4 @@ use the editor.
 - Keep the site cursor as a native CSS image cursor with its hotspot aligned to the visible pointer tip, so clicks remain precise without a JavaScript overlay.
 - Encode uploaded background footage as H.264 MP4 with faststart and baked-in fades, keeping looping playback compatible across browsers.
 - Keep opening playback in OpeningIntro, starting audio inside the H click handler and mounting animation only afterward to honor browser playback permissions.
+- Keep opening-visit state in OpeningVisitProvider above the keyed route frame so home navigation does not restart the intro and SSR requests stay isolated.

@@ -15,6 +15,7 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MyListProvider } from "@/hooks/use-my-list";
+import { OpeningVisitProvider } from "@/hooks/use-opening-visit";
 
 function NotFoundComponent() {
   return (
@@ -43,7 +44,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <p className="mt-3 text-muted-foreground">Tente novamente ou volte para a página inicial.</p>
         <div className="mt-6 flex justify-center gap-3">
           <button onClick={() => { router.invalidate(); reset(); }} className="rounded-sm bg-foreground px-5 py-3 font-semibold text-background">Tentar novamente</button>
-          <a href="/" className="rounded-sm border border-input px-5 py-3 font-semibold text-foreground">Início</a>
+          <Link to="/" className="rounded-sm border border-input px-5 py-3 font-semibold text-foreground">Início</Link>
         </div>
       </div>
     </div>
@@ -93,10 +94,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <MyListProvider>
+        <OpeningVisitProvider initialPath={location.pathname}>
         <div key={location.pathname} className="route-frame">
           <Outlet />
         </div>
         <Toaster position="bottom-center" richColors closeButton />
+        </OpeningVisitProvider>
       </MyListProvider>
     </QueryClientProvider>
   );

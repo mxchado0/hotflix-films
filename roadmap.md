@@ -11,3 +11,4 @@
 - [x] Trocar o logo em cima do vídeo pelo logo MEGAN.
 - [x] Reescrever o texto do destaque sobre a jornada do ex-CLT.
 - [x] Iniciar a abertura ao clicar no H, tocar o áudio enviado e verificar clique, repetição e movimento reduzido.
+- [x] Impedir a repetição da abertura ao voltar por Início ou pelo logotipo e verificar a navegação.

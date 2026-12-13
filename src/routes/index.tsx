@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Info, Play, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { OpeningIntro } from "@/components/hotflix/OpeningIntro";
+import { useOpeningVisit } from "@/hooks/use-opening-visit";
 import meganLogo from "@/assets/catalog/megan-logo.png.asset.json";
 import meganBackground from "@/assets/catalog/megan-background-short.mp4.asset.json";
 import meganPoster from "@/assets/catalog/megan-background-short-poster.jpg.asset.json";
@@ -28,13 +29,16 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [introCovered, setIntroCovered] = useState(true);
+  const { entered, markEntered } = useOpeningVisit();
+  const [showIntro, setShowIntro] = useState(!entered);
+  const [introCovered, setIntroCovered] = useState(!entered);
   const [introKey, setIntroKey] = useState(0);
   const [playing, setPlaying] = useState(false);
 
   const revealSite = useCallback(() => {
+    markEntered();
     setIntroCovered(false);
-  }, []);
+  }, [markEntered]);
 
   useEffect(() => {
     if (!playing) return;
@@ -47,13 +51,14 @@ function Index() {
 
   function replayIntro() {
     window.scrollTo({ top: 0, behavior: "instant" });
+    setShowIntro(true);
     setIntroCovered(true);
     setIntroKey((key) => key + 1);
   }
 
   return (
     <main className={`site-content min-h-screen bg-background text-foreground ${introCovered ? "site-content--covered" : "site-content--revealed"}`}>
-      <OpeningIntro key={introKey} onReveal={revealSite} />
+      {showIntro && <OpeningIntro key={introKey} onReveal={revealSite} />}
 
       <Navbar />
 
