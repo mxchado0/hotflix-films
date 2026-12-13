@@ -14,7 +14,7 @@ export function TopTenRow() {
       <section className="group/row relative mb-10" id="top-10">
         <h2 className="mb-3 px-4 text-lg font-semibold text-foreground md:px-12 md:text-2xl">Brasil: top 10 hoje</h2>
         <div className="relative">
-          <button onClick={() => scroll(-1)} className="absolute bottom-0 left-0 top-0 z-10 hidden w-10 items-center justify-center bg-background/45 text-foreground opacity-0 transition-opacity hover:bg-background/70 group-hover/row:opacity-100 md:flex" aria-label="Voltar no Top 10"><ChevronLeft size={34} /></button>
+          <button onClick={() => scroll(-1)} className="absolute bottom-0 left-0 top-0 z-10 hidden w-10 items-center justify-center bg-background/45 text-foreground opacity-100 transition-opacity hover:bg-background/70 group-hover/row:opacity-100 group-focus-within/row:opacity-100 md:flex [@media(hover:hover)]:opacity-0" aria-label="Voltar no Top 10"><ChevronLeft size={34} /></button>
           <div ref={rowRef} className="hide-scrollbar flex snap-x gap-3 overflow-x-auto scroll-smooth px-4 py-4 md:px-12">
             {topTen.map((item, index) => {
               const locked = index >= 4 && index <= 7;
@@ -36,7 +36,7 @@ export function TopTenRow() {
               );
             })}
           </div>
-          <button onClick={() => scroll(1)} className="absolute bottom-0 right-0 top-0 z-10 hidden w-10 items-center justify-center bg-background/45 text-foreground opacity-0 transition-opacity hover:bg-background/70 group-hover/row:opacity-100 md:flex" aria-label="Avançar no Top 10"><ChevronRight size={34} /></button>
+          <button onClick={() => scroll(1)} className="absolute bottom-0 right-0 top-0 z-10 hidden w-10 items-center justify-center bg-background/45 text-foreground opacity-100 transition-opacity hover:bg-background/70 group-hover/row:opacity-100 group-focus-within/row:opacity-100 md:flex [@media(hover:hover)]:opacity-0" aria-label="Avançar no Top 10"><ChevronRight size={34} /></button>
         </div>
       </section>
     </Reveal>

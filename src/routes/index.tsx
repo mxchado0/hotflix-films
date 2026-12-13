@@ -59,7 +59,7 @@ function Index() {
             <source src={meganBackground.url} type="video/mp4" />
           </video>
           <div className="hero-gradient absolute inset-0" />
-          <div className="hero-copy relative z-10 w-full max-w-2xl px-4 pb-24 pt-32 md:px-12">
+          <div className="hero-copy relative z-10 w-full max-w-2xl px-4 pb-32 pt-32 md:px-12 md:pb-24">
             <img src={meganLogo.url} alt="Megan O Começo" className="mb-4 max-h-52 w-auto max-w-[75vw] object-contain object-left" />
             <p className="mb-4 text-xl font-semibold uppercase tracking-widest md:text-2xl">O Começo</p>
             <p className="max-w-xl text-base font-medium leading-relaxed text-foreground [text-shadow:0_2px_8px_var(--background)] md:text-xl">
@@ -80,7 +80,7 @@ function Index() {
           </div>
         </section>
 
-        <div className="relative z-20 -mt-24">
+        <div className="relative z-20 -mt-16 md:-mt-24">
           <TopTenRow />
           <TitleRow title="Filmes lançados recentemente" items={movies.filter((item) => item.id !== "jogos-mortais").slice(0, 10)} />
           <TitleRow title="Séries lançadas recentemente" items={series.slice(0, 10)} />

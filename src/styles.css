@@ -288,6 +288,19 @@ button:active:not(:disabled) {
     transform 480ms var(--ease-fluid);
 }
 
+@media (hover: none) {
+  .motion-card-info { transform: none; }
+}
+
+:where(h1, h2, .motion-card-info p) {
+  overflow-wrap: anywhere;
+}
+
+:where(button, a, input):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
 .motion-card-action {
   transition:
     opacity 300ms var(--ease-fluid),

@@ -22,6 +22,31 @@ export function Navbar() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const closeMenus = () => {
+      setSearchOpen(false);
+      setMenuOpen(false);
+      setNotificationsOpen(false);
+      setProfileOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) closeMenus();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (searchOpen) searchRef.current?.closest("form")?.querySelector("button")?.focus();
+        closeMenus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [searchOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,27 +69,27 @@ export function Navbar() {
   }
 
   return (
-    <header className={`site-navbar fixed inset-x-0 top-0 z-40 ${scrolled || menuOpen ? "site-navbar--solid" : ""}`}>
-      <div className="flex h-[68px] items-center gap-5 px-4 md:px-12">
-        <button className="rounded-sm p-1 text-foreground md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
+    <header ref={headerRef} className={`site-navbar fixed inset-x-0 top-0 z-40 ${scrolled || menuOpen || searchOpen || notificationsOpen || profileOpen ? "site-navbar--solid" : ""}`}>
+      <div className="flex h-[68px] items-center gap-3 px-4 md:px-12 lg:gap-5">
+        <button className="shrink-0 rounded-sm p-1 text-foreground lg:hidden" onClick={() => { setMenuOpen((open) => !open); setSearchOpen(false); setProfileOpen(false); setNotificationsOpen(false); }} aria-expanded={menuOpen} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
           {menuOpen ? <X /> : <Menu />}
         </button>
         <Link to="/" aria-label="HOTFLIX — Início" className="shrink-0">
           <HotflixLogo className="text-[34px] md:text-[38px]" />
         </Link>
-        <nav className="hidden items-center gap-5 md:flex" aria-label="Navegação principal">
+        <nav className="hidden shrink-0 items-center gap-5 lg:flex" aria-label="Navegação principal">
           {links.map((link) => {
             const active = location.pathname === link.to;
             return (
-              <Link key={link.to} to={link.to} className={`nav-link text-sm ${active ? "nav-link--active text-foreground" : "text-muted-foreground"}`}>
+              <Link key={link.to} to={link.to} className={`nav-link whitespace-nowrap text-sm ${active ? "nav-link--active text-foreground" : "text-muted-foreground"}`}>
                 {link.label}
               </Link>
             );
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-3 md:gap-5">
-          <form onSubmit={submitSearch} className={`search-shell flex items-center border ${searchOpen ? "absolute inset-x-4 top-[76px] border-border bg-background px-2 sm:static sm:w-64" : "w-8 border-transparent"}`}>
-            <button type="button" onClick={() => setSearchOpen((open) => !open)} className="p-1 text-foreground" aria-label={searchOpen ? "Fechar busca" : "Abrir busca"}>
+        <div className="ml-auto flex shrink-0 items-center gap-3 md:gap-5">
+          <form onSubmit={submitSearch} className={`search-shell flex items-center border ${searchOpen ? "absolute inset-x-4 top-[76px] border-border bg-background px-2 shadow-lg xl:static xl:w-64" : "w-8 border-transparent"}`}>
+            <button type="button" onClick={() => { setSearchOpen((open) => !open); setMenuOpen(false); setNotificationsOpen(false); setProfileOpen(false); }} className="shrink-0 p-1 text-foreground" aria-expanded={searchOpen} aria-label={searchOpen ? "Fechar busca" : "Abrir busca"}>
               {searchOpen ? <X size={20} /> : <Search size={21} />}
             </button>
             {searchOpen && (
@@ -72,7 +97,7 @@ export function Navbar() {
             )}
           </form>
           <div className="relative hidden sm:block">
-            <button className="p-1 text-foreground" onClick={() => { setNotificationsOpen((open) => !open); setProfileOpen(false); }} aria-label="Notificações" aria-expanded={notificationsOpen}>
+            <button className="p-1 text-foreground" onClick={() => { setNotificationsOpen((open) => !open); setProfileOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Notificações" aria-expanded={notificationsOpen}>
               <Bell size={21} />
             </button>
             {notificationsOpen && (
@@ -88,7 +113,7 @@ export function Navbar() {
             )}
           </div>
           <div className="relative">
-            <button className="flex items-center gap-1" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); }} aria-label="Menu do perfil" aria-expanded={profileOpen}>
+            <button className="flex items-center gap-1" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Menu do perfil" aria-expanded={profileOpen}>
               <img src={profile.url} alt="Perfil de Mateus" className="size-8 rounded-sm object-cover" />
               <ChevronDown size={14} className={`hidden transition-transform duration-500 sm:block ${profileOpen ? "rotate-180" : ""}`} />
             </button>
@@ -102,7 +127,7 @@ export function Navbar() {
         </div>
       </div>
       {menuOpen && (
-        <nav className="menu-enter grid gap-1 border-t border-border bg-background px-4 py-4 md:hidden" aria-label="Navegação móvel">
+        <nav className="menu-enter grid max-h-[calc(100dvh-68px)] gap-1 overflow-y-auto border-t border-border bg-background px-4 py-4 lg:hidden" aria-label="Navegação móvel">
           {links.map((link) => (
             <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)} className={`px-2 py-3 text-sm ${location.pathname === link.to ? "font-semibold text-foreground" : "text-muted-foreground"}`}>
               {link.label}

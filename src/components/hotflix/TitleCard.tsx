@@ -14,7 +14,7 @@ export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; show
         <div className="relative aspect-video overflow-hidden">
           <img src={item.image} alt={`Capa de ${item.title}`} loading="lazy" className={`motion-card-image size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
           <div className="motion-card-gradient card-gradient absolute inset-0 opacity-70 group-hover:opacity-100" />
-          <div className="motion-card-info absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
+          <div className="motion-card-info absolute inset-x-0 bottom-0 p-2 opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0 sm:p-3">
             <p className="line-clamp-2 text-sm font-semibold text-foreground">{item.title}</p>
             <p className="mt-1 text-[11px] text-muted-foreground">{item.year > 0 ? `${item.year} · ` : ""}{item.duration}</p>
           </div>
@@ -25,7 +25,7 @@ export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; show
           const added = toggle(item.id);
           toast.success(added ? `${item.title} foi adicionado à Minha lista` : `${item.title} foi removido da Minha lista`);
         }}
-        className="motion-card-action absolute right-2 top-2 rounded-full border border-foreground/60 bg-background/75 p-1.5 text-foreground opacity-100 backdrop-blur-sm hover:bg-background focus:opacity-100 group-hover:opacity-100 md:opacity-0"
+        className="motion-card-action absolute right-2 top-2 rounded-full border border-foreground/60 bg-background/75 p-1.5 text-foreground opacity-100 backdrop-blur-sm hover:bg-background focus:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0"
         aria-label={saved ? `Remover ${item.title} da Minha lista` : `Adicionar ${item.title} à Minha lista`}
       >
         {saved ? <Check size={15} /> : <Plus size={15} />}
