@@ -12,7 +12,6 @@ import breakingBad from "@/assets/catalog/serie-breaking-bad.webp.asset.json";
 import lucifer from "@/assets/catalog/serie-lucifer.webp.asset.json";
 import mestreDoAr from "@/assets/catalog/serie-o-ultimo-mestre-do-ar.webp.asset.json";
 import walkingDead from "@/assets/catalog/serie-the-walking-dead.webp.asset.json";
-import voce from "@/assets/catalog/serie-voce.webp.asset.json";
 import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
 import top1 from "@/assets/catalog/top-one-portrait.png.asset.json";
 import top2 from "@/assets/catalog/top-two-portrait.png.asset.json";
@@ -269,21 +268,6 @@ export const series: CatalogTitle[] = [
     description: "Zumbis dominam o mundo dos vivos, e os sobreviventes unem forças para manter viva a raça humana.",
     cast: "Andrew Lincoln, Steven Yeun, Norman Reedus",
     genres: ["Drama", "Terror", "Baseada em HQ"],
-    moods: ["Psicológico", "Sombrio"],
-    language: "Inglês",
-  },
-  {
-    id: "voce",
-    title: "Você",
-    type: "serie",
-    year: 2023,
-    duration: "4 temporadas",
-    match: 85,
-    age: "18",
-    image: voce.url,
-    description: "Obsessivo e perigosamente charmoso, ele vai ao extremo para entrar na vida de quem o fascina.",
-    cast: "Penn Badgley, Victoria Pedretti, Elizabeth Lail",
-    genres: ["Drama", "Baseada em livros", "Suspense"],
     moods: ["Psicológico", "Sombrio"],
     language: "Inglês",
   },

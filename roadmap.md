@@ -7,4 +7,5 @@
 - [ ] Confirmar reprodução real do Vimeo; depende de o vídeo permitir reprodução incorporada se o serviço continuar recusando acesso.
 
 - [x] Remover os nove títulos confirmados do catálogo e o aviso de The Flash.
-- [ ] Confirmar se “Lúcifer” significa remover também “Ela é tão real que quase..” do número 2; aguarda resposta.
+- [x] Confirmar se “Lúcifer” significa remover também “Ela é tão real que quase..” do número 2; usuário confirmou manter.
+- [x] Remover o título “Você” do catálogo.
