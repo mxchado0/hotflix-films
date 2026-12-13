@@ -15,6 +15,7 @@ describe("Catálogo", () => {
     ["voce", "Você"],
     ["cobra-kai", "Cobra Kai"],
     ["the-umbrella-academy", "The Umbrella Academy"],
+    ["circulo-de-fogo", "Círculo de Fogo"],
   ])("remove %s das listas, da busca e dos detalhes", (id, title) => {
     expect([...movies, ...series, ...catalog].some((item) => item.id === id)).toBe(false);
     expect(getTitle(id)).toBeUndefined();

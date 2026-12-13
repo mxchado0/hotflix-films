@@ -1,4 +1,3 @@
-import circuloDeFogo from "@/assets/catalog/filme-circulo-de-fogo.webp.asset.json";
 import crepusculo from "@/assets/catalog/filme-crepusculo.webp.asset.json";
 import djangoLivre from "@/assets/catalog/filme-django-livre.webp.asset.json";
 import genteGrande from "@/assets/catalog/filme-gente-grande.webp.asset.json";
@@ -39,21 +38,6 @@ export interface CatalogTitle {
 }
 
 export const movies: CatalogTitle[] = [
-  {
-    id: "circulo-de-fogo",
-    title: "Círculo de Fogo: A Revolta",
-    type: "filme",
-    year: 2018,
-    duration: "1h44m",
-    match: 83,
-    age: "12",
-    image: circuloDeFogo.url,
-    description: "Jake, filho de Stacker Pentecost, se une a um velho amigo piloto e a uma jovem operadora de Jaeger para salvar a humanidade de uma nova ameaça Kaiju.",
-    cast: "John Boyega, Scott Eastwood, Charlie Day",
-    genres: ["Ficção científica", "Ação", "Aventura"],
-    moods: ["Adrenalina pura"],
-    language: "Inglês",
-  },
   {
     id: "os-suspeitos",
     title: "Os Suspeitos",

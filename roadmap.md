@@ -10,3 +10,4 @@
 - [x] Confirmar se “Lúcifer” significa remover também “Ela é tão real que quase..” do número 2; usuário confirmou manter.
 - [x] Remover o título “Você” do catálogo.
 - [x] Remover Cobra Kai, Elite e The Umbrella Academy, mantendo o Top 10 com 8 capas e os cadeados.
+- [x] Remover Círculo de Fogo do catálogo.
