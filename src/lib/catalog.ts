@@ -2,24 +2,15 @@ import circuloDeFogo from "@/assets/catalog/filme-circulo-de-fogo.webp.asset.jso
 import crepusculo from "@/assets/catalog/filme-crepusculo.webp.asset.json";
 import djangoLivre from "@/assets/catalog/filme-django-livre.webp.asset.json";
 import genteGrande from "@/assets/catalog/filme-gente-grande.webp.asset.json";
-import homemAranha from "@/assets/catalog/filme-homem-aranha.webp.asset.json";
 import jogosVorazes from "@/assets/catalog/filme-jogos-vorazes.webp.asset.json";
 import osSuspeitos from "@/assets/catalog/filme-os-suspeitos.webp.asset.json";
-import powerRangers from "@/assets/catalog/filme-power-rangers.webp.asset.json";
 import superbad from "@/assets/catalog/filme-superbad.webp.asset.json";
 import tropaDeElite from "@/assets/catalog/filme-tropa-de-elite.webp.asset.json";
 import truqueDeMestre from "@/assets/catalog/filme-truque-de-mestre.webp.asset.json";
-import velozes from "@/assets/catalog/filme-velozes-e-furiosos.webp.asset.json";
-import apenasUmShow from "@/assets/catalog/serie-apenas-um-show.webp.asset.json";
 import betterCallSaul from "@/assets/catalog/serie-better-call-saul.webp.asset.json";
 import breakingBad from "@/assets/catalog/serie-breaking-bad.webp.asset.json";
-import gossipGirl from "@/assets/catalog/serie-gossip-girl.webp.asset.json";
-import laCasaDePapel from "@/assets/catalog/serie-la-casa-de-papel.webp.asset.json";
 import lucifer from "@/assets/catalog/serie-lucifer.webp.asset.json";
 import mestreDoAr from "@/assets/catalog/serie-o-ultimo-mestre-do-ar.webp.asset.json";
-import onePunchMan from "@/assets/catalog/serie-one-punch-man.webp.asset.json";
-import suits from "@/assets/catalog/serie-suits.webp.asset.json";
-import theFlash from "@/assets/catalog/serie-the-flash.webp.asset.json";
 import walkingDead from "@/assets/catalog/serie-the-walking-dead.webp.asset.json";
 import voce from "@/assets/catalog/serie-voce.webp.asset.json";
 import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
@@ -113,36 +104,6 @@ export const movies: CatalogTitle[] = [
     language: "Inglês",
   },
   {
-    id: "homem-aranha",
-    title: "O Espetacular Homem-Aranha",
-    type: "filme",
-    year: 2012,
-    duration: "2h16m",
-    match: 69,
-    age: "10",
-    image: homemAranha.url,
-    description: "Entre a descoberta de segredos de família e de novos poderes, Peter Parker enfrenta um conhecido arqui-inimigo.",
-    cast: "Andrew Garfield, Emma Stone, Rhys Ifans",
-    genres: ["Ficção científica", "Ação", "Aventura"],
-    moods: ["Engenhoso", "Empolgante"],
-    language: "Inglês",
-  },
-  {
-    id: "power-rangers",
-    title: "Power Rangers",
-    type: "filme",
-    year: 2017,
-    duration: "2h04m",
-    match: 85,
-    age: "10",
-    image: powerRangers.url,
-    description: "Cinco adolescentes escolhidos para se transformar nos Power Rangers precisam usar seus poderes para enfrentar a maléfica Rita Repulsa.",
-    cast: "Dacre Montgomery, Naomi Scott, RJ Cyler",
-    genres: ["Ficção científica", "Ação", "Aventura"],
-    moods: ["Empolgante"],
-    language: "Inglês",
-  },
-  {
     id: "django-livre",
     title: "Django Livre",
     type: "filme",
@@ -186,21 +147,6 @@ export const movies: CatalogTitle[] = [
     genres: ["Brasileiro", "Drama", "Ação"],
     moods: ["Adrenalina pura", "Violento"],
     language: "Português",
-  },
-  {
-    id: "velozes-e-furiosos",
-    title: "Velozes e Furiosos: Desafio em Tóquio",
-    type: "filme",
-    year: 2006,
-    duration: "1h44m",
-    match: 61,
-    age: "12",
-    image: velozes.url,
-    description: "Enviado a Tóquio após ser preso por corridas de rua, um adolescente americano aprende um novo estilo de dirigir para desafiar um rival perigoso.",
-    cast: "Lucas Black, Sung Kang, Bow Wow",
-    genres: ["Ação", "Aventura"],
-    moods: ["Empolgante"],
-    language: "Inglês",
   },
   {
     id: "superbad",
@@ -251,21 +197,6 @@ export const movies: CatalogTitle[] = [
 
 export const series: CatalogTitle[] = [
   {
-    id: "apenas-um-show",
-    title: "Apenas um Show",
-    type: "serie",
-    year: 2014,
-    duration: "3 temporadas",
-    match: 85,
-    age: "12",
-    image: apenasUmShow.url,
-    description: "Esta excêntrica animação cômica retrata as aventuras de um gaio-azul e de um guaxinim que trabalham como jardineiros para uma máquina de chicletes.",
-    cast: "J.G. Quintel, William Salyers, Sam Marin",
-    genres: ["Família", "Comédia", "Animação"],
-    moods: ["Absurdo", "Engenhoso", "Irreverente"],
-    language: "Inglês",
-  },
-  {
     id: "better-call-saul",
     title: "Better Call Saul",
     type: "serie",
@@ -296,51 +227,6 @@ export const series: CatalogTitle[] = [
     language: "Inglês",
   },
   {
-    id: "the-flash",
-    title: "The Flash",
-    type: "serie",
-    year: 2023,
-    duration: "9 temporadas",
-    match: 90,
-    age: "12",
-    image: theFlash.url,
-    description: "Um perito forense desperta de um coma com poderes especiais que serão postos à prova na luta contra forças que ameaçam a cidade.",
-    cast: "Grant Gustin, Candice Patton, Danielle Panabaker",
-    genres: ["Ficção científica", "Ação", "Baseada em HQ"],
-    moods: ["Adrenalina pura"],
-    language: "Inglês",
-  },
-  {
-    id: "gossip-girl",
-    title: "Gossip Girl",
-    type: "serie",
-    year: 2012,
-    duration: "6 temporadas",
-    match: 81,
-    age: "16",
-    image: gossipGirl.url,
-    description: "Um grupo de alunos de uma escola rica de Manhattan parece se safar de tudo, menos de uma blogueira anônima que acompanha cada passo.",
-    cast: "Blake Lively, Leighton Meester, Penn Badgley",
-    genres: ["Drama", "Baseada em livros", "Teen"],
-    moods: ["Escandaloso"],
-    language: "Inglês",
-  },
-  {
-    id: "la-casa-de-papel",
-    title: "La Casa de Papel",
-    type: "serie",
-    year: 2021,
-    duration: "5 partes",
-    match: 90,
-    age: "16",
-    image: laCasaDePapel.url,
-    description: "Oito ladrões se trancam com reféns na Casa da Moeda da Espanha enquanto seu líder manipula a polícia para realizar um plano ambicioso.",
-    cast: "Úrsula Corberó, Álvaro Morte, Itziar Ituño",
-    genres: ["Espanhola", "Policial", "Suspense"],
-    moods: ["Tenso", "Empolgante"],
-    language: "Espanhol",
-  },
-  {
     id: "lucifer",
     title: "Ela é tão real que quase..",
     type: "serie",
@@ -369,36 +255,6 @@ export const series: CatalogTitle[] = [
     cast: "Gordon Cormier, Kiawentiio, Ian Ousley",
     genres: ["Família", "Épico", "Ação e aventura"],
     moods: ["Engenhoso"],
-    language: "Inglês",
-  },
-  {
-    id: "one-punch-man",
-    title: "One-Punch Man",
-    type: "serie",
-    year: 2019,
-    duration: "2 temporadas",
-    match: 84,
-    age: "14",
-    image: onePunchMan.url,
-    description: "O super-herói mais forte do mundo pode derrotar qualquer um com um só golpe. Sem desafios, ele sofre com o tédio e a depressão.",
-    cast: "Makoto Furukawa, Kaito Ishikawa, Yuki Kaji",
-    genres: ["Anime de ação", "Japonesa", "Baseada em mangá"],
-    moods: ["Humor seco", "Empolgante"],
-    language: "Japonês",
-  },
-  {
-    id: "suits",
-    title: "Suits",
-    type: "serie",
-    year: 2019,
-    duration: "9 temporadas",
-    match: 93,
-    age: "14",
-    image: suits.url,
-    description: "Mesmo sem se formar e sem licença para advogar, um jovem impressiona um importante advogado e consegue uma posição cobiçada em sua firma.",
-    cast: "Gabriel Macht, Patrick J. Adams, Sarah Rafferty",
-    genres: ["Drama", "Tribunal", "Comédia"],
-    moods: ["Espirituoso"],
     language: "Inglês",
   },
   {

@@ -1,14 +1,35 @@
 import { describe, expect, it } from "vitest";
-import { getTitle, searchCatalog } from "@/lib/catalog";
+import { catalog, movies, series, topTen, getTitle, searchCatalog } from "@/lib/catalog";
 
 describe("Catálogo", () => {
+  it.each([
+    ["the-flash", "The Flash"],
+    ["gossip-girl", "Gossip Girl"],
+    ["apenas-um-show", "Apenas um Show"],
+    ["homem-aranha", "Homem-Aranha"],
+    ["power-rangers", "Power Rangers"],
+    ["suits", "Suits"],
+    ["la-casa-de-papel", "La Casa de Papel"],
+    ["one-punch-man", "One-Punch Man"],
+    ["velozes-e-furiosos", "Velozes e Furiosos"],
+  ])("remove %s das listas, da busca e dos detalhes", (id, title) => {
+    expect([...movies, ...series, ...catalog].some((item) => item.id === id)).toBe(false);
+    expect(getTitle(id)).toBeUndefined();
+    expect(searchCatalog(title)).toEqual([]);
+  });
+
+  it("preserva o título renomeado da posição 2 enquanto aguarda confirmação", () => {
+    expect(topTen[1]?.id).toBe("lucifer");
+    expect(topTen[1]?.title).toBe("Ela é tão real que quase..");
+  });
+
   it("encontra Breaking Bad pelo nome sem resultados duplicados", () => {
     const results = searchCatalog("Breaking Bad");
     expect(results.map((item) => item.id)).toEqual(["breaking-bad"]);
   });
 
   it("retorna todo o catálogo quando a busca está vazia", () => {
-    expect(searchCatalog("  ").length).toBeGreaterThan(20);
+    expect(searchCatalog("  ")).toEqual(catalog);
   });
 
   it("abre os metadados de um título pelo endereço", () => {

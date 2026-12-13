@@ -5,3 +5,6 @@
 - [x] Corrigir controles escondidos em telas sensíveis ao toque e títulos longos.
 - [x] Conferir páginas, navegação e abertura/fechamento da tela de reprodução no computador, tablet e celular.
 - [ ] Confirmar reprodução real do Vimeo; depende de o vídeo permitir reprodução incorporada se o serviço continuar recusando acesso.
+
+- [x] Remover os nove títulos confirmados do catálogo e o aviso de The Flash.
+- [ ] Confirmar se “Lúcifer” significa remover também “Ela é tão real que quase..” do número 2; aguarda resposta.

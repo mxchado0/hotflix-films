@@ -117,9 +117,6 @@ export function Navbar() {
                 <Link to="/titulo/$id" params={{ id: "o-ultimo-mestre-do-ar" }} onClick={() => setNotificationsOpen(false)} className="block border-b border-border pb-3 text-sm hover:text-muted-foreground">
                   Avatar: O Último Mestre do Ar chegou ao catálogo.
                 </Link>
-                <Link to="/titulo/$id" params={{ id: "the-flash" }} onClick={() => setNotificationsOpen(false)} className="block pt-3 text-sm hover:text-muted-foreground">
-                  Assista à temporada final de The Flash.
-                </Link>
               </div>
             )}
           </div>
