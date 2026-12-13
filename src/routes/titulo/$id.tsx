@@ -39,14 +39,14 @@ function TitleDetailsPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
       <section className="relative flex min-h-[68vh] items-end overflow-hidden">
-        <img src={item.image} alt={`Cena de ${item.title}`} className="absolute inset-0 size-full object-cover" />
+        <img src={item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
         <div className="details-gradient absolute inset-0" />
         <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">
           <Link to={item.type === "filme" ? "/filmes" : "/series"} className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={17} /> Voltar ao catálogo</Link>
           <h1 className="max-w-3xl text-4xl font-black leading-tight [text-shadow:0_3px_12px_var(--background)] md:text-6xl">{item.title}</h1>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm md:text-base">
             <span className="font-semibold text-success">{item.match}% relevante</span>
-            <span>{item.year}</span><span>{item.duration}</span><span className="border border-muted-foreground px-1.5 text-xs">HD</span><span className="border border-muted-foreground px-2 py-0.5">{item.age}</span>
+            {item.year > 0 && <span>{item.year}</span>}<span>{item.duration}</span><span className="border border-muted-foreground px-1.5 text-xs">HD</span><span className="border border-muted-foreground px-2 py-0.5">{item.age}</span>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <button onClick={() => toast.info(item.id === "jogos-mortais" ? "A cena deste título está disponível no destaque da página inicial." : "O vídeo deste título não está incluído neste catálogo de demonstração.")} className="inline-flex items-center gap-2 rounded-sm bg-foreground px-7 py-3 font-bold text-background hover:bg-muted-foreground"><Play className="fill-current" size={21} /> Assistir</button>
@@ -62,8 +62,8 @@ function TitleDetailsPage() {
         </div>
         <div className="space-y-4 text-sm leading-relaxed">
           <p><span className="text-muted-foreground">Elenco:</span> {item.cast}</p>
-          <p><span className="text-muted-foreground">Gêneros:</span> {item.genres.join(", ")}</p>
-          <p><span className="text-muted-foreground">Cenas e momentos:</span> {item.moods.join(", ")}</p>
+          {item.genres.length > 0 && <p><span className="text-muted-foreground">Gêneros:</span> {item.genres.join(", ")}</p>}
+          {item.moods.length > 0 && <p><span className="text-muted-foreground">Cenas e momentos:</span> {item.moods.join(", ")}</p>}
           <p><span className="text-muted-foreground">Classificação etária:</span> {item.age} anos</p>
         </div>
       </section>

@@ -12,11 +12,11 @@ export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; show
     <article className="motion-card group relative w-full shrink-0">
       <Link to="/titulo/$id" params={{ id: item.id }} className="motion-card-surface block overflow-hidden rounded-sm bg-card focus:outline-none focus:ring-2 focus:ring-ring">
         <div className="relative aspect-video overflow-hidden">
-          <img src={item.image} alt={`Capa de ${item.title}`} loading="lazy" className="motion-card-image size-full object-cover" />
+          <img src={item.image} alt={`Capa de ${item.title}`} loading="lazy" className={`motion-card-image size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
           <div className="motion-card-gradient card-gradient absolute inset-0 opacity-70 group-hover:opacity-100" />
           <div className="motion-card-info absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
             <p className="line-clamp-2 text-sm font-semibold text-foreground">{item.title}</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">{item.year} · {item.duration}</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">{item.year > 0 ? `${item.year} · ` : ""}{item.duration}</p>
           </div>
         </div>
       </Link>
@@ -33,7 +33,7 @@ export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; show
       {showMeta && (
         <div className="px-1 pt-3">
           <h2 className="line-clamp-2 min-h-10 text-sm font-medium text-foreground">{item.title}</h2>
-          <p className="mt-1 text-xs text-muted-foreground">{item.year} · {item.duration}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{item.year > 0 ? `${item.year} · ` : ""}{item.duration}</p>
         </div>
       )}
     </article>

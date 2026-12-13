@@ -6,8 +6,7 @@ import { useOpeningVisit } from "@/hooks/use-opening-visit";
 import meganLogo from "@/assets/catalog/megan-logo.png.asset.json";
 import meganBackground from "@/assets/catalog/megan-background-short.mp4.asset.json";
 import meganPoster from "@/assets/catalog/megan-background-short-poster.jpg.asset.json";
-import sawHero from "@/assets/catalog/jogos-mortais.webp.asset.json";
-import sawVideo from "@/assets/catalog/jogos-mortais-cena.mp4.asset.json";
+import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
 import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { TopTenRow } from "@/components/hotflix/TopTenRow";
@@ -62,13 +61,14 @@ function Index() {
       <Navbar />
 
       <div className="home-content">
-        <section className="relative flex min-h-[78vh] items-center overflow-hidden" aria-label="Destaque: MEGAN">
+        <section className="relative flex min-h-[78vh] items-center overflow-hidden" aria-label="Destaque: Megan O Começo">
           <video className="home-hero-media absolute inset-0 size-full object-cover" autoPlay loop muted playsInline poster={meganPoster.url} aria-hidden="true" data-testid="background-video">
             <source src={meganBackground.url} type="video/mp4" />
           </video>
           <div className="hero-gradient absolute inset-0" />
           <div className="hero-copy relative z-10 w-full max-w-2xl px-4 pb-24 pt-32 md:px-12">
-            <img src={meganLogo.url} alt="MEGAN" className="mb-4 max-h-52 w-auto max-w-[75vw] object-contain object-left" />
+            <img src={meganLogo.url} alt="Megan O Começo" className="mb-4 max-h-52 w-auto max-w-[75vw] object-contain object-left" />
+            <p className="mb-4 text-xl font-semibold uppercase tracking-widest md:text-2xl">O Começo</p>
             <p className="max-w-xl text-base font-medium leading-relaxed text-foreground [text-shadow:0_2px_8px_var(--background)] md:text-xl">
               Acompanhe uma jornada de um ex-CLT que largou tudo para viver do digital, depois de tentar todos os caminhos descobriu o nicho hot e hoje fatura 1K por dia com modelos de IA.
             </p>
@@ -96,10 +96,10 @@ function Index() {
       </div>
 
       {playing && (
-        <div className="motion-modal fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Reproduzindo Jogos Mortais">
+        <div className="motion-modal fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Reproduzindo Megan O Começo">
           <button onClick={() => setPlaying(false)} className="absolute right-5 top-5 z-10 rounded-full bg-secondary p-2 text-secondary-foreground" aria-label="Fechar vídeo"><X size={28} /></button>
-          <video className="motion-modal-panel max-h-[85vh] w-full max-w-6xl bg-background" controls autoPlay playsInline poster={sawHero.url}>
-            <source src={sawVideo.url} type="video/mp4" />
+          <video className="motion-modal-panel max-h-[85vh] w-full max-w-6xl bg-background" controls autoPlay playsInline poster={meganCover.url}>
+            <source src={meganBackground.url} type="video/mp4" />
             Seu navegador não suporta vídeo HTML5.
           </video>
         </div>

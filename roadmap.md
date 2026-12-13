@@ -15,3 +15,4 @@
 - [x] Remover o clique no H, iniciar a abertura automaticamente e verificar áudio permitido e bloqueado.
 
 - [x] Remover o rodapé institucional e os links de idiomas de todos os menus; conferir as páginas.
+- [x] Atualizar a capa escurecida e a identidade de Megan O Começo em todo o catálogo; conferir detalhes, busca e navegação.

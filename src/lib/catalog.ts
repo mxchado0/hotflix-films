@@ -22,7 +22,7 @@ import suits from "@/assets/catalog/serie-suits.webp.asset.json";
 import theFlash from "@/assets/catalog/serie-the-flash.webp.asset.json";
 import walkingDead from "@/assets/catalog/serie-the-walking-dead.webp.asset.json";
 import voce from "@/assets/catalog/serie-voce.webp.asset.json";
-import heroSaw from "@/assets/catalog/jogos-mortais.webp.asset.json";
+import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
 import top1 from "@/assets/catalog/top-1.webp.asset.json";
 import top2 from "@/assets/catalog/top-2.webp.asset.json";
 import top3 from "@/assets/catalog/top-3.webp.asset.json";
@@ -234,18 +234,18 @@ export const movies: CatalogTitle[] = [
   },
   {
     id: "jogos-mortais",
-    title: "Jogos Mortais",
+    title: "Megan O Começo",
     type: "filme",
-    year: 2004,
-    duration: "1h43m",
+    year: 0,
+    duration: "Duração não informada",
     match: 91,
     age: "18",
-    image: heroSaw.url,
-    description: "Um homem chamado Adam se encontra acorrentado a uma tubulação enferrujada, e seu angustiante desafio envolve uma charada que o levará à liberdade ou à morte.",
-    cast: "Cary Elwes, Leigh Whannell, Danny Glover",
-    genres: ["Terror", "Suspense", "Mistério"],
-    moods: ["Sombrio", "Psicológico"],
-    language: "Inglês",
+    image: meganCover.url,
+    description: "Acompanhe uma jornada de um ex-CLT que largou tudo para viver do digital, depois de tentar todos os caminhos descobriu o nicho hot e hoje fatura 1K por dia com modelos de IA.",
+    cast: "Não informado",
+    genres: [],
+    moods: [],
+    language: "Português",
   },
 ];
 

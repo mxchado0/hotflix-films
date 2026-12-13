@@ -15,4 +15,10 @@ describe("Catálogo", () => {
     expect(getTitle("tropa-de-elite")?.language).toBe("Português");
     expect(getTitle("tropa-de-elite")?.age).toBe("16");
   });
+
+  it("encontra o título renomeado como Megan O Começo", () => {
+    expect(searchCatalog("Megan O Começo").map((item) => item.id)).toEqual(["jogos-mortais"]);
+    expect(searchCatalog("Jogos Mortais")).toEqual([]);
+    expect(getTitle("jogos-mortais")?.title).toBe("Megan O Começo");
+  });
 });
