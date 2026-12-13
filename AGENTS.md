@@ -36,3 +36,4 @@ use the editor.
 - Render the uploaded home wordmark from its asset pointer in Navbar only on the home path, preserving its aspect ratio and the existing home link.
 - Keep the featured catalog record's legacy ID stable while presenting its updated identity across catalog, details and playback, so existing links and saved-list entries remain valid.
 - Use the uploaded featured cover pointer with a presentation-only brightness filter, preserving the original image.
+- Share MeganPlayer between home and featured details, mounting the Vimeo iframe only after Assistir is clicked to preserve the existing playback window and avoid preloading external media.

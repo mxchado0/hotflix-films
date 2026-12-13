@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Info, Play, RotateCcw, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { Info, Play, RotateCcw } from "lucide-react";
+import { useCallback, useState } from "react";
+import { MeganPlayer } from "@/components/hotflix/MeganPlayer";
 import { OpeningIntro } from "@/components/hotflix/OpeningIntro";
 import { useOpeningVisit } from "@/hooks/use-opening-visit";
 import meganLogo from "@/assets/catalog/megan-logo.png.asset.json";
 import meganBackground from "@/assets/catalog/megan-background-short.mp4.asset.json";
 import meganPoster from "@/assets/catalog/megan-background-short-poster.jpg.asset.json";
-import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
 import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { TopTenRow } from "@/components/hotflix/TopTenRow";
@@ -38,14 +38,7 @@ function Index() {
     setIntroCovered(false);
   }, [markEntered]);
 
-  useEffect(() => {
-    if (!playing) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPlaying(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [playing]);
+  const closePlayer = useCallback(() => setPlaying(false), []);
 
   function replayIntro() {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -95,15 +88,7 @@ function Index() {
         </div>
       </div>
 
-      {playing && (
-        <div className="motion-modal fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Reproduzindo Megan O Começo">
-          <button onClick={() => setPlaying(false)} className="absolute right-5 top-5 z-10 rounded-full bg-secondary p-2 text-secondary-foreground" aria-label="Fechar vídeo"><X size={28} /></button>
-          <video className="motion-modal-panel max-h-[85vh] w-full max-w-6xl bg-background" controls autoPlay playsInline poster={meganCover.url}>
-            <source src={meganBackground.url} type="video/mp4" />
-            Seu navegador não suporta vídeo HTML5.
-          </video>
-        </div>
-      )}
+      {playing && <MeganPlayer onClose={closePlayer} />}
     </main>
   );
 }
