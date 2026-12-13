@@ -33,3 +33,4 @@ use the editor.
 - Encode uploaded background footage as H.264 MP4 with faststart and baked-in fades, keeping looping playback compatible across browsers.
 - Keep automatic opening playback in OpeningIntro after hydration, attempt audio with animation, and offer sound activation only when autoplay is blocked by the browser.
 - Keep opening-visit state in OpeningVisitProvider above the keyed route frame so home navigation does not restart the intro and SSR requests stay isolated.
+- Render the uploaded home wordmark from its asset pointer in Navbar only on the home path, preserving its aspect ratio and the existing home link.
