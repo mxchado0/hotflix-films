@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { CatalogGrid } from "@/components/hotflix/CatalogGrid";
 import { catalog } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
@@ -36,7 +35,6 @@ function MyListPage() {
           </div>
         )}
       </div>
-      <Footer />
     </main>
   );
 }

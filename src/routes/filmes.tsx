@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { CatalogGrid } from "@/components/hotflix/CatalogGrid";
 import { movies } from "@/lib/catalog";
 
@@ -32,7 +31,6 @@ function MoviesPage() {
         </div>
         <CatalogGrid items={movies} />
       </div>
-      <Footer />
     </main>
   );
 }

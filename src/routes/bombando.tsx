@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { TopTenRow } from "@/components/hotflix/TopTenRow";
 import { CatalogGrid } from "@/components/hotflix/CatalogGrid";
 import { catalog } from "@/lib/catalog";
@@ -35,7 +34,6 @@ function TrendingPage() {
           <CatalogGrid items={popular} />
         </section>
       </div>
-      <Footer />
     </main>
   );
 }

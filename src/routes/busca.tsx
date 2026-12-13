@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { CatalogGrid } from "@/components/hotflix/CatalogGrid";
 import { searchCatalog } from "@/lib/catalog";
 
@@ -44,7 +43,6 @@ function SearchPage() {
           <div className="py-16 text-center"><p className="text-xl">Nenhum título encontrado.</p><p className="mt-2 text-muted-foreground">Tente outro nome ou explore um gênero diferente.</p></div>
         )}
       </div>
-      <Footer />
     </main>
   );
 }

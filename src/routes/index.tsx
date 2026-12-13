@@ -9,7 +9,6 @@ import meganPoster from "@/assets/catalog/megan-background-short-poster.jpg.asse
 import sawHero from "@/assets/catalog/jogos-mortais.webp.asset.json";
 import sawVideo from "@/assets/catalog/jogos-mortais-cena.mp4.asset.json";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { TopTenRow } from "@/components/hotflix/TopTenRow";
 import { movies, series } from "@/lib/catalog";
@@ -94,7 +93,6 @@ function Index() {
           <TitleRow title="Séries lançadas recentemente" items={series.slice(0, 10)} />
           <TitleRow title="Só na HOTFLIX" items={[...series].sort((a, b) => b.match - a.match).slice(0, 8)} />
         </div>
-        <Footer onReplayIntro={replayIntro} />
       </div>
 
       {playing && (

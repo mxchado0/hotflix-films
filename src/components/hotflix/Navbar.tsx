@@ -11,7 +11,6 @@ const links = [
   { to: "/filmes", label: "Filmes" },
   { to: "/bombando", label: "Bombando" },
   { to: "/minha-lista", label: "Minha lista" },
-  { to: "/idiomas", label: "Navegar por idiomas" },
 ] as const;
 
 export function Navbar() {
@@ -102,7 +101,6 @@ export function Navbar() {
               <div className="popover-enter absolute right-0 top-11 w-48 border border-border bg-popover/95 py-2 text-sm text-popover-foreground shadow-2xl backdrop-blur-xl">
                 <p className="border-b border-border px-4 py-2 font-semibold">Mateus</p>
                 <Link to="/minha-lista" onClick={() => setProfileOpen(false)} className="block px-4 py-2 hover:underline">Minha lista</Link>
-                <Link to="/idiomas" onClick={() => setProfileOpen(false)} className="block px-4 py-2 hover:underline">Idiomas</Link>
               </div>
             )}
           </div>

@@ -2,7 +2,6 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Play, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { catalog, getTitle } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
@@ -69,7 +68,6 @@ function TitleDetailsPage() {
         </div>
       </section>
       <TitleRow title="Títulos semelhantes" items={related} />
-      <Footer />
     </main>
   );
 }

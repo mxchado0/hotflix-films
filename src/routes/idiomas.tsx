@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Navbar } from "@/components/hotflix/Navbar";
-import { Footer } from "@/components/hotflix/Footer";
 import { CatalogGrid } from "@/components/hotflix/CatalogGrid";
 import { catalog } from "@/lib/catalog";
 
@@ -36,7 +35,6 @@ function LanguagesPage() {
         </div>
         <CatalogGrid items={items} />
       </div>
-      <Footer />
     </main>
   );
 }

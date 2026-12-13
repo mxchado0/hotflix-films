@@ -13,3 +13,5 @@
 - [x] Iniciar a abertura ao clicar no H, tocar o áudio enviado e verificar clique, repetição e movimento reduzido.
 - [x] Impedir a repetição da abertura ao voltar por Início ou pelo logotipo e verificar a navegação.
 - [x] Remover o clique no H, iniciar a abertura automaticamente e verificar áudio permitido e bloqueado.
+
+- [x] Remover o rodapé institucional e os links de idiomas de todos os menus; conferir as páginas.
