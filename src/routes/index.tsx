@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Info, Play, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import markup from "@/intro/markup.html?raw";
-import "@/intro/intro.css";
+import { OpeningIntro } from "@/components/hotflix/OpeningIntro";
 import meganLogo from "@/assets/catalog/megan-logo.png.asset.json";
 import meganBackground from "@/assets/catalog/megan-background-short.mp4.asset.json";
 import meganPoster from "@/assets/catalog/megan-background-short-poster.jpg.asset.json";
@@ -28,40 +27,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type IntroPhase = "visible" | "leaving" | "done";
-
 function Index() {
-  const [introPhase, setIntroPhase] = useState<IntroPhase>("visible");
+  const [introCovered, setIntroCovered] = useState(true);
   const [introKey, setIntroKey] = useState(0);
   const [playing, setPlaying] = useState(false);
 
-  const dismissIntro = useCallback(() => {
-    setIntroPhase((phase) => phase === "visible" ? "leaving" : phase);
+  const revealSite = useCallback(() => {
+    setIntroCovered(false);
   }, []);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) {
-      setIntroPhase("done");
-      return;
-    }
-
-    setIntroPhase("visible");
-    const timer = window.setTimeout(dismissIntro, 5000);
-    return () => window.clearTimeout(timer);
-  }, [dismissIntro, introKey]);
-
-  useEffect(() => {
-    document.body.style.overflow = introPhase === "done" ? "" : "hidden";
-    const exitTimer = introPhase === "leaving"
-      ? window.setTimeout(() => setIntroPhase("done"), 900)
-      : undefined;
-
-    return () => {
-      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
-      document.body.style.overflow = "";
-    };
-  }, [introPhase]);
 
   useEffect(() => {
     if (!playing) return;
@@ -74,26 +47,13 @@ function Index() {
 
   function replayIntro() {
     window.scrollTo({ top: 0, behavior: "instant" });
+    setIntroCovered(true);
     setIntroKey((key) => key + 1);
   }
 
   return (
-    <main className={`site-content min-h-screen bg-background text-foreground ${introPhase === "visible" ? "site-content--covered" : "site-content--revealed"}`}>
-      {introPhase !== "done" && (
-        <div
-          className={`intro-overlay hf-intro-root fixed inset-0 z-50 ${introPhase === "leaving" ? "is-leaving" : ""}`}
-          onClick={dismissIntro}
-          aria-hidden={introPhase === "leaving"}
-        >
-          <div key={introKey} className="size-full" dangerouslySetInnerHTML={{ __html: markup }} />
-          <button
-            onClick={(event) => { event.stopPropagation(); dismissIntro(); }}
-            className="intro-skip absolute bottom-8 right-8 rounded-sm border border-muted-foreground px-4 py-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Pular abertura
-          </button>
-        </div>
-      )}
+    <main className={`site-content min-h-screen bg-background text-foreground ${introCovered ? "site-content--covered" : "site-content--revealed"}`}>
+      <OpeningIntro key={introKey} onReveal={revealSite} />
 
       <Navbar />
 
