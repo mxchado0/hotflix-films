@@ -7,6 +7,7 @@ import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { catalog, getTitle } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
+import luisMiguelCover from "@/assets/catalog/luis-miguel-details-cover.png.asset.json";
 
 export const Route = createFileRoute("/titulo/$id")({
   loader: ({ params }) => {
@@ -42,7 +43,7 @@ function TitleDetailsPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
       <section className="relative flex min-h-[68vh] items-end overflow-hidden">
-        <img src={item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
+        <img src={item.id === "luis-miguel" ? luisMiguelCover.url : item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
         <div className="details-gradient absolute inset-0" />
         <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">
           <Link to={item.type === "filme" ? "/filmes" : "/series"} className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={17} /> Voltar ao catálogo</Link>
