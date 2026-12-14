@@ -84,6 +84,14 @@ describe("Catálogo", () => {
     expect(searchCatalog("  ")).toEqual(catalog);
   });
 
+  it("usa djob-livre preservando o ID e os acessos anteriores", () => {
+    expect(getTitleSlug("django-livre")).toBe("djob-livre");
+    expect(getTitle("djob-livre")).toBe(getTitle("django-livre"));
+    expect(getTitle("djob-livre")?.id).toBe("django-livre");
+    expect(getTitle("djob-livre")?.title).toBe("Djob Hot Livre");
+    expect(searchCatalog("Djob Hot Livre").map((item) => item.id)).toEqual(["django-livre"]);
+  });
+
   it("abre os metadados de um título pelo endereço", () => {
     expect(getTitle("tropa-de-elite")?.language).toBe("Português");
     expect(getTitle("tropa-de-elite")?.age).toBe("16");

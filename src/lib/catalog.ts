@@ -85,14 +85,14 @@ export const movies: CatalogTitle[] = [
   },
   {
     id: "django-livre",
-    title: "Django Livre",
+    title: "Djob Hot Livre",
     type: "filme",
     year: 2012,
     duration: "2h45m",
     match: 83,
     age: "16",
     image: djangoLivre.url,
-    description: "Acompanhado por um caçador de recompensas, Django viaja pelos EUA para salvar sua esposa de um cruel fazendeiro.",
+    description: "Acompanhado por um caçador de recompensas, Djob viaja pelos EUA para salvar sua oferta de um cruel clonador.",
     cast: "Megan, Mateus Kraken",
     genres: ["Drama", "Faroeste"],
     moods: ["Violento"],
@@ -340,6 +340,7 @@ export function getTitleSlug(id: string) {
   if (id === "breaking-bad") return "breaking-hot";
   if (id === "jogos-vorazes") return "hot-vorazes";
   if (id === "the-walking-dead") return "the-walking-hot";
+  if (id === "django-livre") return "djob-livre";
   return id === "lucifer" ? "megan" : id;
 }
 
