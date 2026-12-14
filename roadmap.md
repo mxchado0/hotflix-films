@@ -22,3 +22,4 @@
 - [x] Colocar a prévia enviada no /titulo/breaking-hot.
 - [x] Renomear Jogos Vorazes para Hot Vorazes, mudar o endereço para /titulo/hot-vorazes, atualizar a descrição e colocar a prévia enviada.
 - [x] Renomear The Walking Dead para The Walking Hot e mudar o endereço para /titulo/the-walking-hot.
+- [x] Colocar a prévia enviada no /titulo/the-walking-hot.

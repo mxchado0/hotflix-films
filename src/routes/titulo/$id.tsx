@@ -16,12 +16,14 @@ import meganPreview from "@/assets/catalog/megan-preview.mp4.asset.json";
 import betterCallPreview from "@/assets/catalog/better-call-megan-preview.mp4.asset.json";
 import breakingHotPreview from "@/assets/catalog/breaking-hot-preview.mp4.asset.json";
 import hotVorazesPreview from "@/assets/catalog/hot-vorazes-preview.mp4.asset.json";
+import theWalkingHotPreview from "@/assets/catalog/the-walking-hot-preview.mp4.asset.json";
 
 const titlePreviews: Record<string, string> = {
   "lucifer": meganPreview.url,
   "better-call-saul": betterCallPreview.url,
   "breaking-bad": breakingHotPreview.url,
   "jogos-vorazes": hotVorazesPreview.url,
+  "the-walking-dead": theWalkingHotPreview.url,
 };
 
 const detailsCovers: Record<string, string> = {
