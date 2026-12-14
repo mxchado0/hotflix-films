@@ -107,7 +107,7 @@ export const movies: CatalogTitle[] = [
     match: 67,
     age: "12",
     image: crepusculo.url,
-    description: "Na nova escola, Bella Swan conhece Edward, um rapaz misterioso que na verdade é um vampiro de 108 anos.",
+    description: "Na nova escola, Megan conhece Edward, um rapaz misterioso que na verdade é um Sugador de Oferta de 108 anos.",
     cast: "Megan, Mateus Kraken",
     genres: ["Drama", "Romance", "Baseado em livros"],
     moods: ["Sinistro", "Romântico", "Suspense no ar"],
