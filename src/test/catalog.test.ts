@@ -55,9 +55,13 @@ describe("Catálogo", () => {
     expect(getTitle("os-suspeitos")?.cast).toBe("Megan, Mateus Kraken");
   });
 
-  it("preserva o elenco das séries", () => {
-    expect(getTitle("breaking-bad")?.cast).toBe("Bryan Cranston, Aaron Paul, Anna Gunn");
-    expect(getTitle("lucifer")?.cast).toBe("Tom Ellis, Lauren German, Kevin Alejandro");
+  it("usa Megan e Mateus Kraken como elenco de todos os títulos", () => {
+    expect(catalog.length).toBeGreaterThan(0);
+    expect(catalog.map((item) => item.cast)).toEqual(
+      catalog.map(() => "Megan, Mateus Kraken"),
+    );
+    expect(getTitle("breaking-bad")?.cast).toBe("Megan, Mateus Kraken");
+    expect(getTitle("lucifer")?.cast).toBe("Megan, Mateus Kraken");
   });
 
   it("encontra o título renomeado como Megan O Começo", () => {
