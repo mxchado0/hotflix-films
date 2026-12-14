@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalog, movies, series, topTen, soloOnHotflix, getTitle, getTitleSlug, searchCatalog } from "@/lib/catalog";
+import { catalog, movies, series, topTen, soloOnHotflix, exclusives, getTitle, getTitleSlug, searchCatalog } from "@/lib/catalog";
 import hotMortaisCover from "@/assets/catalog/hot-mortais-cover.png.asset.json";
 
 describe("Catálogo", () => {
@@ -164,6 +164,17 @@ describe("Catálogo", () => {
   it("inclui Hot Mortais na fileira Só na HOTFLIX", () => {
     expect(soloOnHotflix.map((item) => item.id)).toContain("jogos-mortais");
     expect(soloOnHotflix.length).toBeLessThanOrEqual(8);
+  });
+
+  it("cria Rauls do HO7 como filme exclusivo com a descrição enviada", () => {
+    expect(getTitle("rauls-do-hot")?.title).toBe("Rauls do HO7");
+    expect(getTitle("rauls-do-hot")?.type).toBe("filme");
+    expect(getTitle("rauls-do-hot")?.description).toBe(
+      "Conta a historia de Megan uma ex asalariada que deixar a vidade call centar e foca em criar seu imperio digital com conteudos feitos com IA.",
+    );
+    expect(getTitleSlug("rauls-do-hot")).toBe("rauls-do-hot");
+    expect(searchCatalog("Rauls do HO7").map((item) => item.id)).toEqual(["rauls-do-hot"]);
+    expect(exclusives.map((item) => item.id)).toEqual(["rauls-do-hot"]);
   });
 
   it("renomeia Os Suspeitos como Os Sus-Peitos mantendo o ID e o endereço", () => {

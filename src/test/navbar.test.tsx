@@ -29,14 +29,22 @@ describe("Menus de navegação", () => {
     expect(trigger).toHaveFocus();
   });
 
-  it("mostra apenas Início e Minha lista na navegação principal", () => {
+  it("mostra Início, Minha lista e Exclusivos HOTFLIX na navegação principal", () => {
     render(<Navbar />);
     const nav = screen.getByRole("navigation", { name: "Navegação principal" });
-    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual(["Início", "Minha lista"]);
+    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Início",
+      "Minha lista",
+      "Exclusivos HOTFLIX",
+    ]);
 
     fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
     const mobileNav = screen.getByRole("navigation", { name: "Navegação móvel" });
-    expect(within(mobileNav).getAllByRole("link").map((link) => link.textContent)).toEqual(["Início", "Minha lista"]);
+    expect(within(mobileNav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Início",
+      "Minha lista",
+      "Exclusivos HOTFLIX",
+    ]);
   });
 
   it("usa Megan como nome e foto do perfil", () => {

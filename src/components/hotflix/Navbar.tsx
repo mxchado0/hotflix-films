@@ -7,6 +7,7 @@ import profile from "@/assets/catalog/perfil-megan.png.asset.json";
 const links = [
   { to: "/", label: "Início" },
   { to: "/minha-lista", label: "Minha lista" },
+  { to: "/exclusivos", label: "Exclusivos HOTFLIX" },
 ] as const;
 
 const profileLinks = [

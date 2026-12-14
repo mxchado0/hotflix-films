@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BombandoRouteImport } from './routes/bombando'
 import { Route as BuscaRouteImport } from './routes/busca'
+import { Route as ExclusivosRouteImport } from './routes/exclusivos'
 import { Route as FilmesRouteImport } from './routes/filmes'
 import { Route as IdiomasRouteImport } from './routes/idiomas'
 import { Route as MinhaListaRouteImport } from './routes/minha-lista'
@@ -31,6 +32,11 @@ const BombandoRoute = BombandoRouteImport.update({
 const BuscaRoute = BuscaRouteImport.update({
   id: '/busca',
   path: '/busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExclusivosRoute = ExclusivosRouteImport.update({
+  id: '/exclusivos',
+  path: '/exclusivos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FilmesRoute = FilmesRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bombando': typeof BombandoRoute
   '/busca': typeof BuscaRoute
+  '/exclusivos': typeof ExclusivosRoute
   '/filmes': typeof FilmesRoute
   '/idiomas': typeof IdiomasRoute
   '/minha-lista': typeof MinhaListaRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bombando': typeof BombandoRoute
   '/busca': typeof BuscaRoute
+  '/exclusivos': typeof ExclusivosRoute
   '/filmes': typeof FilmesRoute
   '/idiomas': typeof IdiomasRoute
   '/minha-lista': typeof MinhaListaRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/bombando': typeof BombandoRoute
   '/busca': typeof BuscaRoute
+  '/exclusivos': typeof ExclusivosRoute
   '/filmes': typeof FilmesRoute
   '/idiomas': typeof IdiomasRoute
   '/minha-lista': typeof MinhaListaRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bombando'
     | '/busca'
+    | '/exclusivos'
     | '/filmes'
     | '/idiomas'
     | '/minha-lista'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bombando'
     | '/busca'
+    | '/exclusivos'
     | '/filmes'
     | '/idiomas'
     | '/minha-lista'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bombando'
     | '/busca'
+    | '/exclusivos'
     | '/filmes'
     | '/idiomas'
     | '/minha-lista'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BombandoRoute: typeof BombandoRoute
   BuscaRoute: typeof BuscaRoute
+  ExclusivosRoute: typeof ExclusivosRoute
   FilmesRoute: typeof FilmesRoute
   IdiomasRoute: typeof IdiomasRoute
   MinhaListaRoute: typeof MinhaListaRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/busca'
       fullPath: '/busca'
       preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exclusivos': {
+      id: '/exclusivos'
+      path: '/exclusivos'
+      fullPath: '/exclusivos'
+      preLoaderRoute: typeof ExclusivosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/filmes': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BombandoRoute: BombandoRoute,
   BuscaRoute: BuscaRoute,
+  ExclusivosRoute: ExclusivosRoute,
   FilmesRoute: FilmesRoute,
   IdiomasRoute: IdiomasRoute,
   MinhaListaRoute: MinhaListaRoute,

@@ -17,6 +17,7 @@ import top2 from "@/assets/catalog/top-two-portrait.png.asset.json";
 import top3 from "@/assets/catalog/top-three-portrait.png.asset.json";
 import top4 from "@/assets/catalog/top-four-portrait.png.asset.json";
 import top7 from "@/assets/catalog/top-7.webp.asset.json";
+import raulsDoHot from "@/assets/catalog/rauls-do-hot-cover.png.asset.json";
 
 export type TitleType = "filme" | "serie";
 
@@ -173,6 +174,21 @@ export const movies: CatalogTitle[] = [
     moods: [],
     language: "Português",
   },
+  {
+    id: "rauls-do-hot",
+    title: "Rauls do HO7",
+    type: "filme",
+    year: 2026,
+    duration: "1h48m",
+    match: 95,
+    age: "16",
+    image: raulsDoHot.url,
+    description: "Conta a historia de Megan uma ex asalariada que deixar a vidade call centar e foca em criar seu imperio digital com conteudos feitos com IA.",
+    cast: "Megan, Mateus Kraken",
+    genres: ["Drama", "Comédia"],
+    moods: ["Empolgante"],
+    language: "Português",
+  },
 ];
 
 export const series: CatalogTitle[] = [
@@ -322,6 +338,11 @@ const extraTopTitles: CatalogTitle[] = [
 ];
 
 export const catalog = [...movies, ...series, ...extraTopTitles];
+
+export const exclusiveIds = ["rauls-do-hot"];
+export const exclusives = exclusiveIds
+  .map((id) => catalog.find((item) => item.id === id)!)
+  .filter(Boolean);
 export const soloOnHotflix = [...series, ...movies.filter((item) => item.id === "jogos-mortais")]
   .sort((a, b) => b.match - a.match)
   .slice(0, 8);
