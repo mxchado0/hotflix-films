@@ -25,3 +25,4 @@
 - [x] Colocar a prévia enviada no /titulo/the-walking-hot.
 - [x] Renomear Django Livre para Djob Hot Livre, usar /titulo/djob-livre e adicionar descrição e prévia enviadas.
 - [x] Renomear Tropa de Elite para Tropa do Hot, usar /titulo/tropa-do-hot e adicionar descrição e prévia enviadas.
+- [x] Trocar a descrição de Tropa do Hot para a versão com "operação de hot".

@@ -122,7 +122,7 @@ export const movies: CatalogTitle[] = [
     match: 83,
     age: "16",
     image: tropaDeElite.url,
-    description: "Uma capitã de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma perigosa missão antes de se aposentar.",
+    description: "Uma capitã de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma operação de hot antes de se aposentar.",
     cast: "Megan, Mateus Kraken",
     genres: ["Brasileiro", "Drama", "Ação"],
     moods: ["Adrenalina pura", "Violento"],

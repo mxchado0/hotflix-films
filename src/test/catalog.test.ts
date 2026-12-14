@@ -99,7 +99,7 @@ describe("Catálogo", () => {
     expect(getTitle("tropa-do-hot")?.id).toBe("tropa-de-elite");
     expect(getTitle("tropa-do-hot")?.title).toBe("Tropa do Hot");
     expect(getTitle("tropa-do-hot")?.description).toBe(
-      "Uma capitã de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma perigosa missão antes de se aposentar.",
+      "Uma capitã de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma operação de hot antes de se aposentar.",
     );
   });
 
