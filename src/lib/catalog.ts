@@ -239,7 +239,7 @@ export const series: CatalogTitle[] = [
   },
   {
     id: "the-walking-dead",
-    title: "The Walking Dead",
+    title: "The Walking Hot",
     type: "serie",
     year: 2022,
     duration: "11 temporadas",
@@ -339,6 +339,7 @@ export function getTitleSlug(id: string) {
   if (id === "better-call-saul") return "better-call-megan";
   if (id === "breaking-bad") return "breaking-hot";
   if (id === "jogos-vorazes") return "hot-vorazes";
+  if (id === "the-walking-dead") return "the-walking-hot";
   return id === "lucifer" ? "megan" : id;
 }
 

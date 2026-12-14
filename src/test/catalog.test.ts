@@ -70,6 +70,16 @@ describe("Catálogo", () => {
     );
   });
 
+  it("usa the-walking-hot preservando o ID salvo", () => {
+    expect(getTitleSlug("the-walking-dead")).toBe("the-walking-hot");
+    expect(getTitle("the-walking-hot")).toBe(getTitle("the-walking-dead"));
+    expect(getTitle("the-walking-hot")?.id).toBe("the-walking-dead");
+    expect(getTitle("the-walking-hot")?.title).toBe("The Walking Hot");
+    expect(getTitle("the-walking-hot")?.description).toBe(
+      "Zumbis dominam o mundo dos vivos, e os sobreviventes unem forças para manter viva a raça humana.",
+    );
+  });
+
   it("retorna todo o catálogo quando a busca está vazia", () => {
     expect(searchCatalog("  ")).toEqual(catalog);
   });
