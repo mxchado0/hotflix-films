@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Check, Plus } from "lucide-react";
 import { toast } from "sonner";
-import type { CatalogTitle } from "@/lib/catalog";
+import { getTitleSlug, type CatalogTitle } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
 
 export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; showMeta?: boolean }) {
@@ -10,7 +10,7 @@ export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; show
 
   return (
     <article className="motion-card group relative w-full shrink-0">
-      <Link to="/titulo/$id" params={{ id: item.id }} className="motion-card-surface block overflow-hidden rounded-sm bg-card focus:outline-none focus:ring-2 focus:ring-ring">
+      <Link to="/titulo/$id" params={{ id: getTitleSlug(item.id) }} className="motion-card-surface block overflow-hidden rounded-sm bg-card focus:outline-none focus:ring-2 focus:ring-ring">
         <div className="relative aspect-video overflow-hidden">
           <img src={item.image} alt={`Capa de ${item.title}`} loading="lazy" className={`motion-card-image size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
           <div className="motion-card-gradient card-gradient absolute inset-0 opacity-70 group-hover:opacity-100" />

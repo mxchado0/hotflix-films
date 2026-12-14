@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft, Check, Play, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { useMeganPlayback } from "@/hooks/use-megan-playback";
@@ -9,20 +9,21 @@ import { TitleRow } from "@/components/hotflix/TitleRow";
 import { catalog, getTitle } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
 import luisMiguelCover from "@/assets/catalog/modelo-hot-details-couple.png.asset.json";
-import luciferCover from "@/assets/catalog/lucifer-details-cover.png.asset.json";
+import meganCover from "@/assets/catalog/megan-details-final.png.asset.json";
 import hauntedCover from "@/assets/catalog/haunted-details-money.png.asset.json";
 import saraCover from "@/assets/catalog/sara-details-trio.png.asset.json";
 import meganPreview from "@/assets/catalog/megan-preview.mp4.asset.json";
 
 const detailsCovers: Record<string, string> = {
   "luis-miguel": luisMiguelCover.url,
-  "lucifer": luciferCover.url,
+  "lucifer": meganCover.url,
   "haunted-america-latina": hauntedCover.url,
   "quem-matou-sara": saraCover.url,
 };
 
 export const Route = createFileRoute("/titulo/$id")({
   loader: ({ params }) => {
+    if (params.id === "lucifer") throw redirect({ to: "/titulo/$id", params: { id: "megan" }, statusCode: 301 });
     if (!getTitle(params.id)) throw notFound();
   },
   head: ({ params }) => {
@@ -48,8 +49,8 @@ function TitleDetailsPage() {
   const { playing, containerRef, openPlayer, closePlayer } = useMeganPlayback();
   const item = getTitle(id)!;
   const { has, toggle } = useMyList();
-  const saved = has(id);
-  const related = catalog.filter((candidate) => candidate.type === item.type && candidate.id !== id).slice(0, 10);
+  const saved = has(item.id);
+  const related = catalog.filter((candidate) => candidate.type === item.type && candidate.id !== item.id).slice(0, 10);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -67,7 +68,7 @@ function TitleDetailsPage() {
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <button onClick={() => item.id === "jogos-mortais" ? openPlayer() : toast.info("O vídeo deste título não está incluído neste catálogo de demonstração.")} className="inline-flex items-center gap-2 rounded-sm bg-foreground px-7 py-3 font-bold text-background hover:bg-muted-foreground"><Play className="fill-current" size={21} /> Assistir</button>
-            <button onClick={() => { const added = toggle(id); toast.success(added ? "Adicionado à Minha lista" : "Removido da Minha lista"); }} className="inline-flex items-center gap-2 rounded-sm bg-secondary/85 px-6 py-3 font-semibold text-secondary-foreground hover:bg-secondary">{saved ? <Check size={21} /> : <Plus size={21} />} {saved ? "Na minha lista" : "Minha lista"}</button>
+            <button onClick={() => { const added = toggle(item.id); toast.success(added ? "Adicionado à Minha lista" : "Removido da Minha lista"); }} className="inline-flex items-center gap-2 rounded-sm bg-secondary/85 px-6 py-3 font-semibold text-secondary-foreground hover:bg-secondary">{saved ? <Check size={21} /> : <Plus size={21} />} {saved ? "Na minha lista" : "Minha lista"}</button>
           </div>
         </div>
       </section>

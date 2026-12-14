@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, LockKeyhole } from "lucide-react";
-import { lockedTopTenCount, topTen } from "@/lib/catalog";
+import { getTitleSlug, lockedTopTenCount, topTen } from "@/lib/catalog";
 import lockedCover from "@/assets/catalog/top-locked-cover.png.asset.json";
 import { Reveal } from "./Reveal";
 
@@ -32,7 +32,7 @@ export function TopTenRow() {
           <button onClick={() => scroll(-1)} className="absolute bottom-0 left-0 top-0 z-10 hidden w-10 items-center justify-center bg-background/45 text-foreground opacity-100 transition-opacity hover:bg-background/70 group-hover/row:opacity-100 group-focus-within/row:opacity-100 md:flex [@media(hover:hover)]:opacity-0" aria-label="Voltar no Top 10"><ChevronLeft size={34} /></button>
           <div ref={rowRef} className="hide-scrollbar flex snap-x gap-3 overflow-x-auto scroll-smooth px-4 py-4 md:px-12">
             {topTen.map((item, index) => (
-              <Link key={item.id} to="/titulo/$id" params={{ id: item.id }} className={`topten-link group ${cardClass}`} aria-label={`${index + 1}º lugar: ${item.title}`}>
+              <Link key={item.id} to="/titulo/$id" params={{ id: getTitleSlug(item.id) }} className={`topten-link group ${cardClass}`} aria-label={`${index + 1}º lugar: ${item.title}`}>
                 <NumberedPoster index={index} src={item.poster ?? item.image} alt={`Pôster de ${item.title}`} />
               </Link>
             ))}

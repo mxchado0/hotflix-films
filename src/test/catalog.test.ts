@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalog, movies, series, topTen, getTitle, searchCatalog } from "@/lib/catalog";
+import { catalog, movies, series, topTen, getTitle, getTitleSlug, searchCatalog } from "@/lib/catalog";
 
 describe("Catálogo", () => {
   it.each([
@@ -31,6 +31,12 @@ describe("Catálogo", () => {
   it("preserva o título renomeado da posição 2", () => {
     expect(topTen[1]?.id).toBe("lucifer");
     expect(topTen[1]?.title).toBe("Megan");
+  });
+
+  it("usa o endereço Megan preservando o ID salvo", () => {
+    expect(getTitleSlug("lucifer")).toBe("megan");
+    expect(getTitle("megan")).toBe(getTitle("lucifer"));
+    expect(getTitle("megan")?.id).toBe("lucifer");
   });
 
   it("encontra Breaking Bad pelo nome sem resultados duplicados", () => {

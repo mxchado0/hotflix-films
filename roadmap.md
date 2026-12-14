@@ -1,5 +1,7 @@
 # Tarefas atuais
 
+- [x] Mudar o endereço para /titulo/megan e conferir prévia com som e capa após o fim.
+
 - [x] Renomear o título da posição 2 para Megan e conferir a prévia enviada nos detalhes.
 
 - [x] Corrigir cortes na barra superior e fechamento dos menus.

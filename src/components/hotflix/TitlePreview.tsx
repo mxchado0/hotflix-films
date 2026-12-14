@@ -4,17 +4,37 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 export function TitlePreview({ src, poster, title }: { src: string; poster: string; title: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const retryWithSound = () => {
+      if (video.ended) return;
+      video.muted = false;
+      setMuted(false);
       void video.play().catch(() => {});
-    }
+      removeListeners();
+    };
+    const removeListeners = () => {
+      window.removeEventListener("pointerdown", retryWithSound, true);
+      window.removeEventListener("keydown", retryWithSound, true);
+    };
+    video.muted = false;
+    video.volume = 1;
+    void video.play().catch(() => {
+      video.muted = true;
+      setMuted(true);
+      void video.play().catch(() => {});
+      window.addEventListener("pointerdown", retryWithSound, true);
+      window.addEventListener("keydown", retryWithSound, true);
+    });
+    return removeListeners;
   }, []);
 
-  if (failed) return null;
+  if (failed || finished) return null;
 
   return (
     <>
@@ -29,7 +49,7 @@ export function TitlePreview({ src, poster, title }: { src: string; poster: stri
         className="absolute inset-0 size-full object-cover"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onEnded={() => { setPlaying(false); setFinished(true); }}
         onError={() => setFailed(true)}
       />
       <div className="absolute right-4 top-28 z-20 flex gap-2 md:right-12">
