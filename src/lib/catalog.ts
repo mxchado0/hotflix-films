@@ -115,14 +115,14 @@ export const movies: CatalogTitle[] = [
   },
   {
     id: "tropa-de-elite",
-    title: "Tropa de Elite",
+    title: "Tropa do Hot",
     type: "filme",
     year: 2007,
     duration: "1h55m",
     match: 83,
     age: "16",
     image: tropaDeElite.url,
-    description: "Um capitão de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma perigosa missão antes de se aposentar.",
+    description: "Uma capitã de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma perigosa missão antes de se aposentar.",
     cast: "Megan, Mateus Kraken",
     genres: ["Brasileiro", "Drama", "Ação"],
     moods: ["Adrenalina pura", "Violento"],
@@ -341,6 +341,7 @@ export function getTitleSlug(id: string) {
   if (id === "jogos-vorazes") return "hot-vorazes";
   if (id === "the-walking-dead") return "the-walking-hot";
   if (id === "django-livre") return "djob-livre";
+  if (id === "tropa-de-elite") return "tropa-do-hot";
   return id === "lucifer" ? "megan" : id;
 }
 

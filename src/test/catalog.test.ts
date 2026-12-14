@@ -22,10 +22,11 @@ describe("Catálogo", () => {
     expect(searchCatalog(title)).toEqual([]);
   });
 
-  it("remove a série Elite mas mantém Tropa de Elite na busca", () => {
+  it("remove a série Elite e mantém Tropa do Hot na busca", () => {
     expect(getTitle("elite")).toBeUndefined();
     expect(catalog.some((item) => item.id === "elite")).toBe(false);
-    expect(searchCatalog("Elite").map((item) => item.id)).toEqual(["tropa-de-elite"]);
+    expect(searchCatalog("Elite")).toEqual([]);
+    expect(searchCatalog("Tropa do Hot").map((item) => item.id)).toEqual(["tropa-de-elite"]);
   });
 
   it("preserva o título renomeado da posição 2", () => {
@@ -90,6 +91,16 @@ describe("Catálogo", () => {
     expect(getTitle("djob-livre")?.id).toBe("django-livre");
     expect(getTitle("djob-livre")?.title).toBe("Djob Hot Livre");
     expect(searchCatalog("Djob Hot Livre").map((item) => item.id)).toEqual(["django-livre"]);
+  });
+
+  it("usa tropa-do-hot preservando o ID e os acessos anteriores", () => {
+    expect(getTitleSlug("tropa-de-elite")).toBe("tropa-do-hot");
+    expect(getTitle("tropa-do-hot")).toBe(getTitle("tropa-de-elite"));
+    expect(getTitle("tropa-do-hot")?.id).toBe("tropa-de-elite");
+    expect(getTitle("tropa-do-hot")?.title).toBe("Tropa do Hot");
+    expect(getTitle("tropa-do-hot")?.description).toBe(
+      "Uma capitã de polícia do Rio de Janeiro precisa encontrar um sucessor para liderar uma perigosa missão antes de se aposentar.",
+    );
   });
 
   it("abre os metadados de um título pelo endereço", () => {

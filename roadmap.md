@@ -24,3 +24,4 @@
 - [x] Renomear The Walking Dead para The Walking Hot e mudar o endereço para /titulo/the-walking-hot.
 - [x] Colocar a prévia enviada no /titulo/the-walking-hot.
 - [x] Renomear Django Livre para Djob Hot Livre, usar /titulo/djob-livre e adicionar descrição e prévia enviadas.
+- [x] Renomear Tropa de Elite para Tropa do Hot, usar /titulo/tropa-do-hot e adicionar descrição e prévia enviadas.
