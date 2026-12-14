@@ -47,6 +47,19 @@ describe("Catálogo", () => {
     expect(getTitle("tropa-de-elite")?.age).toBe("16");
   });
 
+  it("usa Megan e Mateus Kraken como elenco de todos os filmes", () => {
+    expect(movies.length).toBeGreaterThan(0);
+    expect(movies.map((item) => item.cast)).toEqual(
+      movies.map(() => "Megan, Mateus Kraken"),
+    );
+    expect(getTitle("os-suspeitos")?.cast).toBe("Megan, Mateus Kraken");
+  });
+
+  it("preserva o elenco das séries", () => {
+    expect(getTitle("breaking-bad")?.cast).toBe("Bryan Cranston, Aaron Paul, Anna Gunn");
+    expect(getTitle("lucifer")?.cast).toBe("Tom Ellis, Lauren German, Kevin Alejandro");
+  });
+
   it("encontra o título renomeado como Megan O Começo", () => {
     expect(searchCatalog("Megan O Começo").map((item) => item.id)).toEqual(["jogos-mortais"]);
     expect(searchCatalog("Jogos Mortais")).toEqual([]);
