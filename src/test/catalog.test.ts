@@ -39,6 +39,12 @@ describe("Catálogo", () => {
     expect(getTitle("megan")?.id).toBe("lucifer");
   });
 
+  it("usa better-call-megan preservando os acessos e o ID salvo", () => {
+    expect(getTitleSlug("better-call-saul")).toBe("better-call-megan");
+    expect(getTitle("better-call-megan")).toBe(getTitle("better-call-saul"));
+    expect(getTitle("better-call-megan")?.id).toBe("better-call-saul");
+  });
+
   it("encontra Breaking Bad pelo nome sem resultados duplicados", () => {
     const results = searchCatalog("Breaking Bad");
     expect(results.map((item) => item.id)).toEqual(["breaking-bad"]);

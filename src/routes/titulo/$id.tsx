@@ -6,13 +6,19 @@ import { MeganPlayer } from "@/components/hotflix/MeganPlayer";
 import { TitlePreview } from "@/components/hotflix/TitlePreview";
 import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
-import { catalog, getTitle } from "@/lib/catalog";
+import { catalog, getTitle, getTitleSlug } from "@/lib/catalog";
 import { useMyList } from "@/hooks/use-my-list";
 import luisMiguelCover from "@/assets/catalog/modelo-hot-details-couple.png.asset.json";
 import meganCover from "@/assets/catalog/megan-details-final.png.asset.json";
 import hauntedCover from "@/assets/catalog/haunted-details-money.png.asset.json";
 import saraCover from "@/assets/catalog/sara-details-trio.png.asset.json";
 import meganPreview from "@/assets/catalog/megan-preview.mp4.asset.json";
+import betterCallPreview from "@/assets/catalog/better-call-megan-preview.mp4.asset.json";
+
+const titlePreviews: Record<string, string> = {
+  "lucifer": meganPreview.url,
+  "better-call-saul": betterCallPreview.url,
+};
 
 const detailsCovers: Record<string, string> = {
   "luis-miguel": luisMiguelCover.url,
@@ -23,7 +29,8 @@ const detailsCovers: Record<string, string> = {
 
 export const Route = createFileRoute("/titulo/$id")({
   loader: ({ params }) => {
-    if (params.id === "lucifer") throw redirect({ to: "/titulo/$id", params: { id: "megan" }, statusCode: 301 });
+    const canonicalId = getTitleSlug(params.id);
+    if (params.id !== canonicalId) throw redirect({ to: "/titulo/$id", params: { id: canonicalId }, statusCode: 301 });
     if (!getTitle(params.id)) throw notFound();
   },
   head: ({ params }) => {
@@ -51,13 +58,14 @@ function TitleDetailsPage() {
   const { has, toggle } = useMyList();
   const saved = has(item.id);
   const related = catalog.filter((candidate) => candidate.type === item.type && candidate.id !== item.id).slice(0, 10);
+  const preview = titlePreviews[item.id];
 
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
       <section className="relative flex min-h-[68vh] items-end overflow-hidden">
         <img src={detailsCovers[item.id] ?? item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
-        {item.id === "lucifer" && <TitlePreview src={meganPreview.url} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
+        {preview && <TitlePreview key={item.id} src={preview} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
         <div className="details-gradient pointer-events-none absolute inset-0" />
         <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">
           <Link to={item.type === "filme" ? "/filmes" : "/series"} className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={17} /> Voltar ao catálogo</Link>

@@ -1,5 +1,7 @@
 # Tarefas atuais
 
+- [x] Mudar Better Call para /titulo/better-call-megan e conferir a prévia enviada.
+
 - [x] Mudar o endereço para /titulo/megan e conferir prévia com som e capa após o fim.
 
 - [x] Renomear o título da posição 2 para Megan e conferir a prévia enviada nos detalhes.

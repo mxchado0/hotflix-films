@@ -332,10 +332,11 @@ export const topTen = topTenIds.map((id) => catalog.find((item) => item.id === i
 export const lockedTopTenCount = 4;
 
 export function getTitle(id: string) {
-  return catalog.find((item) => item.id === (id === "megan" ? "lucifer" : id));
+  return catalog.find((item) => item.id === id || getTitleSlug(item.id) === id);
 }
 
 export function getTitleSlug(id: string) {
+  if (id === "better-call-saul") return "better-call-megan";
   return id === "lucifer" ? "megan" : id;
 }
 
