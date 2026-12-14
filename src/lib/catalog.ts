@@ -8,7 +8,7 @@ import tropaDeElite from "@/assets/catalog/tropa-do-hot-cover.png.asset.json";
 import truqueDeMestre from "@/assets/catalog/hot-de-mestre-cover.png.asset.json";
 import betterCallSaul from "@/assets/catalog/better-call-megan-cover.png.asset.json";
 import breakingBad from "@/assets/catalog/breaking-hot-cover.png.asset.json";
-import lucifer from "@/assets/catalog/serie-lucifer.webp.asset.json";
+import elaRealCover from "@/assets/catalog/ela-real-cover.png.asset.json";
 import mestreDoAr from "@/assets/catalog/avatar-ultimo-mestre-do-ar-cover.png.asset.json";
 import walkingDead from "@/assets/catalog/the-walking-hot-cover.png.asset.json";
 import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
@@ -214,7 +214,7 @@ export const series: CatalogTitle[] = [
     duration: "6 temporadas",
     match: 90,
     age: "14",
-    image: lucifer.url,
+    image: elaRealCover.url,
     poster: top2.url,
     description: "É tão facil fazer dinheiro com HOT que parece até mentira!",
     cast: "Tom Ellis, Lauren German, Kevin Alejandro",
