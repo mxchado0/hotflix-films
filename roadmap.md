@@ -37,3 +37,4 @@
 - [x] Adicionar os botões Comunidade Telegram e Plataforma Megan no menu do perfil.
 - [x] Criar o título Rauls do HO7 em /titulo/rauls-do-hot e a aba Exclusivos HOTFLIX ao lado de Minha lista.
 - [x] Colocar a imagem enviada como capa grande da página de Rauls do HO7.
+- [x] Aumentar a imagem da página do título e abrir mais espaço entre título, botões e descrição.

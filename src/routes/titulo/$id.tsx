@@ -84,11 +84,11 @@ function TitleDetailsPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <section className="relative flex min-h-[68vh] items-end overflow-hidden">
+      <section className="relative flex min-h-[88vh] items-end overflow-hidden">
         <img src={detailsCovers[item.id] ?? item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className="absolute inset-0 size-full object-cover" />
         {preview && <TitlePreview key={item.id} active={pathname === `/titulo/${getTitleSlug(item.id)}`} src={preview} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
         <div className="details-gradient pointer-events-none absolute inset-0" />
-        <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">
+        <div className="relative z-10 w-full max-w-4xl px-4 pb-24 pt-36 md:px-12">
           <Link to={item.type === "filme" ? "/filmes" : "/series"} className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={17} /> Voltar ao catálogo</Link>
           <h1 className="max-w-3xl text-4xl font-black leading-tight [text-shadow:0_3px_12px_var(--background)] md:text-6xl">{item.title}</h1>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm md:text-base">
@@ -101,7 +101,7 @@ function TitleDetailsPage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto grid max-w-[1400px] gap-10 px-4 py-10 md:grid-cols-[1.7fr_1fr] md:px-12">
+      <section className="mx-auto grid max-w-[1400px] gap-10 px-4 pb-16 pt-20 md:grid-cols-[1.7fr_1fr] md:px-12">
         <div>
           <h2 className="mb-3 text-xl font-semibold">Sobre {item.title}</h2>
           <p className="text-lg leading-relaxed text-foreground">{item.description}</p>
