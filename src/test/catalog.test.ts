@@ -60,6 +60,16 @@ describe("Catálogo", () => {
     );
   });
 
+  it("usa hot-vorazes preservando o ID salvo", () => {
+    expect(getTitleSlug("jogos-vorazes")).toBe("hot-vorazes");
+    expect(getTitle("hot-vorazes")).toBe(getTitle("jogos-vorazes"));
+    expect(getTitle("hot-vorazes")?.id).toBe("jogos-vorazes");
+    expect(getTitle("hot-vorazes")?.title).toBe("Hot Vorazes");
+    expect(getTitle("hot-vorazes")?.description).toBe(
+      "Em um futuro governado por um regime totalitário, Megan e Mateus representam seu distrito em uma competição de escala e sobrevivência pelo hot.",
+    );
+  });
+
   it("retorna todo o catálogo quando a busca está vazia", () => {
     expect(searchCatalog("  ")).toEqual(catalog);
   });

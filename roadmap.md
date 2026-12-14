@@ -20,3 +20,4 @@
 - [x] Trocar as capas de Tropa de Elite, Truque de Mestre, Crepúsculo, Os Suspeitos, Better Call Saul, Jogos Vorazes, The Walking Dead, Breaking Bad, Django Livre e Avatar.
 - [x] Renomear Breaking Bad para Breaking Hot, mudar o endereço para /titulo/breaking-hot e atualizar a descrição.
 - [x] Colocar a prévia enviada no /titulo/breaking-hot.
+- [x] Renomear Jogos Vorazes para Hot Vorazes, mudar o endereço para /titulo/hot-vorazes, atualizar a descrição e colocar a prévia enviada.

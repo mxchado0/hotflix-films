@@ -70,14 +70,14 @@ export const movies: CatalogTitle[] = [
   },
   {
     id: "jogos-vorazes",
-    title: "Jogos Vorazes",
+    title: "Hot Vorazes",
     type: "filme",
     year: 2012,
     duration: "2h22m",
     match: 78,
     age: "14",
     image: jogosVorazes.url,
-    description: "Em um futuro governado por um regime totalitário, Katniss e Peeta representam seu distrito em uma competição televisionada de sobrevivência.",
+    description: "Em um futuro governado por um regime totalitário, Megan e Mateus representam seu distrito em uma competição de escala e sobrevivência pelo hot.",
     cast: "Megan, Mateus Kraken",
     genres: ["Ficção científica", "Drama", "Baseado em livros"],
     moods: ["Emoções contraditórias"],
@@ -338,6 +338,7 @@ export function getTitle(id: string) {
 export function getTitleSlug(id: string) {
   if (id === "better-call-saul") return "better-call-megan";
   if (id === "breaking-bad") return "breaking-hot";
+  if (id === "jogos-vorazes") return "hot-vorazes";
   return id === "lucifer" ? "megan" : id;
 }
 
