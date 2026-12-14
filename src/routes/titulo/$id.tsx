@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, Check, Play, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { useMeganPlayback } from "@/hooks/use-megan-playback";
@@ -59,6 +59,7 @@ export const Route = createFileRoute("/titulo/$id")({
 
 function TitleDetailsPage() {
   const { id } = Route.useParams();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const { playing, containerRef, openPlayer, closePlayer } = useMeganPlayback();
   const item = getTitle(id)!;
   const { has, toggle } = useMyList();
@@ -71,7 +72,7 @@ function TitleDetailsPage() {
       <Navbar />
       <section className="relative flex min-h-[68vh] items-end overflow-hidden">
         <img src={detailsCovers[item.id] ?? item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
-        {preview && <TitlePreview key={item.id} src={preview} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
+        {preview && <TitlePreview key={item.id} active={pathname === `/titulo/${getTitleSlug(item.id)}`} src={preview} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
         <div className="details-gradient pointer-events-none absolute inset-0" />
         <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">
           <Link to={item.type === "filme" ? "/filmes" : "/series"} className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={17} /> Voltar ao catálogo</Link>

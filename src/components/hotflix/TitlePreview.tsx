@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
-export function TitlePreview({ src, poster, title }: { src: string; poster: string; title: string }) {
+export function TitlePreview({ src, poster, title, active }: { src: string; poster: string; title: string; active: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -10,9 +10,11 @@ export function TitlePreview({ src, poster, title }: { src: string; poster: stri
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const retryWithSound = () => {
-      if (video.ended) return;
+    if (!video) return undefined;
+    if (!active) { video.pause(); return undefined; }
+    let disposed = false;
+    const retryWithSound = (event: Event) => {
+      if (disposed || video.ended || (event.target instanceof Element && event.target.closest("a"))) return;
       video.muted = false;
       setMuted(false);
       void video.play().catch(() => {});
@@ -22,19 +24,26 @@ export function TitlePreview({ src, poster, title }: { src: string; poster: stri
       window.removeEventListener("pointerdown", retryWithSound, true);
       window.removeEventListener("keydown", retryWithSound, true);
     };
-    video.muted = false;
-    video.volume = 1;
-    void video.play().catch(() => {
-      video.muted = true;
-      setMuted(true);
-      void video.play().catch(() => {});
-      window.addEventListener("pointerdown", retryWithSound, true);
-      window.addEventListener("keydown", retryWithSound, true);
-    });
-    return removeListeners;
-  }, []);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.muted = false;
+      video.volume = 1;
+      void video.play().catch(() => {
+        if (disposed || video.ended) return;
+        video.muted = true;
+        setMuted(true);
+        void video.play().catch(() => {});
+        window.addEventListener("pointerdown", retryWithSound, true);
+        window.addEventListener("keydown", retryWithSound, true);
+      });
+    }
+    return () => {
+      disposed = true;
+      removeListeners();
+      video.pause();
+    };
+  }, [active]);
 
-  if (failed || finished) return null;
+  if (!active || failed || finished) return null;
 
   return (
     <>
