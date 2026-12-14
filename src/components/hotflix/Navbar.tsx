@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Bell, ChevronDown, Menu, Search, X } from "lucide-react";
+import { Bell, ChevronDown, ExternalLink, Menu, Search, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { HotflixLogo } from "@/components/hotflix/HotflixLogo";
 import profile from "@/assets/catalog/perfil-megan.png.asset.json";
@@ -7,6 +7,11 @@ import profile from "@/assets/catalog/perfil-megan.png.asset.json";
 const links = [
   { to: "/", label: "Início" },
   { to: "/minha-lista", label: "Minha lista" },
+] as const;
+
+const profileLinks = [
+  { href: "https://t.me/+q7yAwxFvDRMxZmQx", label: "Comunidade Telegram", icon: Send },
+  { href: "https://meganhot.app/", label: "Plataforma Megan", icon: ExternalLink },
 ] as const;
 
 export function Navbar() {
@@ -123,9 +128,24 @@ export function Navbar() {
               <ChevronDown size={14} className={`hidden transition-transform duration-500 sm:block ${profileOpen ? "rotate-180" : ""}`} />
             </button>
             {profileOpen && (
-              <div className="popover-enter absolute right-0 top-11 w-48 border border-border bg-popover/95 py-2 text-sm text-popover-foreground shadow-2xl backdrop-blur-xl">
+              <div className="popover-enter absolute right-0 top-11 w-56 border border-border bg-popover/95 py-2 text-sm text-popover-foreground shadow-2xl backdrop-blur-xl">
                 <p className="border-b border-border px-4 py-2 font-semibold">Megan</p>
                 <Link to="/minha-lista" onClick={() => setProfileOpen(false)} className="block px-4 py-2 hover:underline">Minha lista</Link>
+                <div className="mt-1 border-t border-border pt-1">
+                  {profileLinks.map(({ href, label, icon: Icon }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2 hover:underline"
+                    >
+                      <Icon size={15} className="shrink-0" />
+                      {label}
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
           </div>

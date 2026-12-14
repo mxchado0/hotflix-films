@@ -34,3 +34,4 @@
 - [x] Criar um zip do site todo.
 - [x] Remover as abas Bombando, Filmes e Séries da navegação, deixando só Início e Minha lista.
 - [x] Colocar a imagem enviada como ícone do perfil e mudar o nome do perfil para Megan.
+- [x] Adicionar os botões Comunidade Telegram e Plataforma Megan no menu do perfil.

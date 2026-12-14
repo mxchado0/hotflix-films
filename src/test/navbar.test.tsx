@@ -46,4 +46,17 @@ describe("Menus de navegação", () => {
     expect(screen.getByText("Megan")).toBeInTheDocument();
     expect(screen.queryByText("Mateus")).not.toBeInTheDocument();
   });
+
+  it("oferece Comunidade Telegram e Plataforma Megan no menu do perfil", () => {
+    render(<Navbar />);
+    fireEvent.click(screen.getByRole("button", { name: "Menu do perfil" }));
+
+    const telegram = screen.getByRole("link", { name: "Comunidade Telegram" });
+    const plataforma = screen.getByRole("link", { name: "Plataforma Megan" });
+
+    expect(telegram).toHaveAttribute("href", "https://t.me/+q7yAwxFvDRMxZmQx");
+    expect(plataforma).toHaveAttribute("href", "https://meganhot.app/");
+    expect(telegram).toHaveAttribute("target", "_blank");
+    expect(plataforma).toHaveAttribute("rel", "noopener noreferrer");
+  });
 });
