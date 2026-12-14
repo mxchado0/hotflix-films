@@ -45,9 +45,19 @@ describe("Catálogo", () => {
     expect(getTitle("better-call-megan")?.id).toBe("better-call-saul");
   });
 
-  it("encontra Breaking Bad pelo nome sem resultados duplicados", () => {
-    const results = searchCatalog("Breaking Bad");
+  it("encontra Breaking Hot pelo nome sem resultados duplicados", () => {
+    const results = searchCatalog("Breaking Hot");
     expect(results.map((item) => item.id)).toEqual(["breaking-bad"]);
+  });
+
+  it("usa breaking-hot preservando o ID salvo", () => {
+    expect(getTitleSlug("breaking-bad")).toBe("breaking-hot");
+    expect(getTitle("breaking-hot")).toBe(getTitle("breaking-bad"));
+    expect(getTitle("breaking-hot")?.id).toBe("breaking-bad");
+    expect(getTitle("breaking-hot")?.title).toBe("Breaking Hot");
+    expect(getTitle("breaking-hot")?.description).toBe(
+      "Ao saber que tem câncer, uma professora passa a fabricar conteudo de IA pelo futuro da família, mudando o destino de todos.",
+    );
   });
 
   it("retorna todo o catálogo quando a busca está vazia", () => {

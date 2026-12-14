@@ -185,7 +185,7 @@ export const series: CatalogTitle[] = [
     match: 86,
     age: "16",
     image: betterCallSaul.url,
-    description: "Antes de se transformar no infame Saul Goodman, o advogado de Breaking Bad era mais inocente, mas não era santo.",
+    description: "Antes de se transformar no infame Saul Goodman, o advogado de Breaking Hot era mais inocente, mas não era santo.",
     cast: "Megan, Mateus Kraken",
     genres: ["Drama", "Suspense"],
     moods: ["Excêntrico", "Realista"],
@@ -193,14 +193,14 @@ export const series: CatalogTitle[] = [
   },
   {
     id: "breaking-bad",
-    title: "Breaking Bad",
+    title: "Breaking Hot",
     type: "serie",
     year: 2013,
     duration: "5 temporadas",
     match: 94,
     age: "16",
     image: breakingBad.url,
-    description: "Ao saber que tem câncer, um professor passa a fabricar metanfetamina pelo futuro da família, mudando o destino de todos.",
+    description: "Ao saber que tem câncer, uma professora passa a fabricar conteudo de IA pelo futuro da família, mudando o destino de todos.",
     cast: "Megan, Mateus Kraken",
     genres: ["Drama", "Suspense"],
     moods: ["Violento", "Realista", "Sombrio"],
@@ -337,6 +337,7 @@ export function getTitle(id: string) {
 
 export function getTitleSlug(id: string) {
   if (id === "better-call-saul") return "better-call-megan";
+  if (id === "breaking-bad") return "breaking-hot";
   return id === "lucifer" ? "megan" : id;
 }
 
