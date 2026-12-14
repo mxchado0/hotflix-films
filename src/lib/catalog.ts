@@ -208,7 +208,7 @@ export const series: CatalogTitle[] = [
   },
   {
     id: "lucifer",
-    title: "Ela é tão real que quase..",
+    title: "Megan",
     type: "serie",
     year: 2021,
     duration: "6 temporadas",

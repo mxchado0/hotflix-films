@@ -42,6 +42,7 @@ use the editor.
 - Keep ranking-specific locks and cover overrides in TopTenRow, using native disabled buttons instead of links for locked positions so pointer and keyboard activation cannot navigate without changing the rest of the catalog.
 - Render the locked Top 10 slots from a fixed count instead of catalog records, so removing a title from the catalog cannot shrink the ranking row.
 - Keep details-only cover overrides keyed by stable catalog ID in the title details route, falling back to the catalog image so ranking posters remain independent.
+- Keep renamed catalog IDs stable for saved links; title previews use TitlePreview with muted playback, pause/audio controls, reduced-motion opt-out and cover fallback.
 
 - Use compact navigation until the desktop header has room, and keep search outside the header flow on intermediate widths to prevent clipped profile controls.
 - Hide catalog controls only on hover-capable devices and reveal them on keyboard focus, so touch and keyboard visitors can use the same actions.

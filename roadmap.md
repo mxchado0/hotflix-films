@@ -1,5 +1,7 @@
 # Tarefas atuais
 
+- [x] Renomear o título da posição 2 para Megan e conferir a prévia enviada nos detalhes.
+
 - [x] Corrigir cortes na barra superior e fechamento dos menus.
 - [x] Ajustar o espaço entre destaque e Top 10 no celular, preservando miniaturas ampliadas.
 - [x] Corrigir controles escondidos em telas sensíveis ao toque e títulos longos.

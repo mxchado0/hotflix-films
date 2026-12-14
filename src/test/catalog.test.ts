@@ -30,7 +30,7 @@ describe("Catálogo", () => {
 
   it("preserva o título renomeado da posição 2", () => {
     expect(topTen[1]?.id).toBe("lucifer");
-    expect(topTen[1]?.title).toBe("Ela é tão real que quase..");
+    expect(topTen[1]?.title).toBe("Megan");
   });
 
   it("encontra Breaking Bad pelo nome sem resultados duplicados", () => {

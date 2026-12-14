@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Play, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { useMeganPlayback } from "@/hooks/use-megan-playback";
 import { MeganPlayer } from "@/components/hotflix/MeganPlayer";
+import { TitlePreview } from "@/components/hotflix/TitlePreview";
 import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { catalog, getTitle } from "@/lib/catalog";
@@ -11,6 +12,7 @@ import luisMiguelCover from "@/assets/catalog/modelo-hot-details-couple.png.asse
 import luciferCover from "@/assets/catalog/lucifer-details-cover.png.asset.json";
 import hauntedCover from "@/assets/catalog/haunted-details-money.png.asset.json";
 import saraCover from "@/assets/catalog/sara-details-trio.png.asset.json";
+import meganPreview from "@/assets/catalog/megan-preview.mp4.asset.json";
 
 const detailsCovers: Record<string, string> = {
   "luis-miguel": luisMiguelCover.url,
@@ -54,7 +56,8 @@ function TitleDetailsPage() {
       <Navbar />
       <section className="relative flex min-h-[68vh] items-end overflow-hidden">
         <img src={detailsCovers[item.id] ?? item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
-        <div className="details-gradient absolute inset-0" />
+        {item.id === "lucifer" && <TitlePreview src={meganPreview.url} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
+        <div className="details-gradient pointer-events-none absolute inset-0" />
         <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">
           <Link to={item.type === "filme" ? "/filmes" : "/series"} className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={17} /> Voltar ao catálogo</Link>
           <h1 className="max-w-3xl text-4xl font-black leading-tight [text-shadow:0_3px_12px_var(--background)] md:text-6xl">{item.title}</h1>
