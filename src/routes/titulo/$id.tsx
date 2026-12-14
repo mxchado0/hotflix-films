@@ -20,6 +20,7 @@ import theWalkingHotPreview from "@/assets/catalog/the-walking-hot-preview.mp4.a
 import crepusculoPreview from "@/assets/catalog/crepusculo-preview.mp4.asset.json";
 import djobLivrePreview from "@/assets/catalog/djob-livre-preview.mp4.asset.json";
 import tropaDoHotPreview from "@/assets/catalog/tropa-do-hot-preview.mp4.asset.json";
+import hotDeMestrePreview from "@/assets/catalog/hot-de-mestre-preview.mp4.asset.json";
 
 const titlePreviews: Record<string, string> = {
   "lucifer": meganPreview.url,
@@ -30,6 +31,7 @@ const titlePreviews: Record<string, string> = {
   "crepusculo": crepusculoPreview.url,
   "django-livre": djobLivrePreview.url,
   "tropa-de-elite": tropaDoHotPreview.url,
+  "truque-de-mestre": hotDeMestrePreview.url,
 };
 
 const detailsCovers: Record<string, string> = {

@@ -103,6 +103,22 @@ describe("Catálogo", () => {
     );
   });
 
+  it("renomeia Truque de Mestre como Hot de Mestre mantendo o ID e a descrição", () => {
+    expect(getTitle("truque-de-mestre")?.title).toBe("Hot de Mestre");
+    expect(getTitle("truque-de-mestre")?.description).toBe(
+      "Um grupo de ilusionistas se especializa em roubar bancos e dar o dinheiro ao público enquanto despista agentes do FBI.",
+    );
+    expect(searchCatalog("Hot de Mestre").map((item) => item.id)).toEqual(["truque-de-mestre"]);
+    expect(searchCatalog("Truque de Mestre")).toEqual([]);
+  });
+
+  it("usa hot-de-mestre preservando o ID e os acessos anteriores", () => {
+    expect(getTitleSlug("truque-de-mestre")).toBe("hot-de-mestre");
+    expect(getTitle("hot-de-mestre")).toBe(getTitle("truque-de-mestre"));
+    expect(getTitle("hot-de-mestre")?.id).toBe("truque-de-mestre");
+    expect(getTitle("hot-de-mestre")?.title).toBe("Hot de Mestre");
+  });
+
   it("abre os metadados de um título pelo endereço", () => {
     expect(getTitle("tropa-de-elite")?.language).toBe("Português");
     expect(getTitle("tropa-de-elite")?.age).toBe("16");

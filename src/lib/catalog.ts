@@ -55,7 +55,7 @@ export const movies: CatalogTitle[] = [
   },
   {
     id: "truque-de-mestre",
-    title: "Truque de Mestre",
+    title: "Hot de Mestre",
     type: "filme",
     year: 2013,
     duration: "1h55m",
@@ -342,6 +342,7 @@ export function getTitleSlug(id: string) {
   if (id === "the-walking-dead") return "the-walking-hot";
   if (id === "django-livre") return "djob-livre";
   if (id === "tropa-de-elite") return "tropa-do-hot";
+  if (id === "truque-de-mestre") return "hot-de-mestre";
   return id === "lucifer" ? "megan" : id;
 }
 
