@@ -2,13 +2,10 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Bell, ChevronDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { HotflixLogo } from "@/components/hotflix/HotflixLogo";
-import profile from "@/assets/catalog/perfil.webp.asset.json";
+import profile from "@/assets/catalog/perfil-megan.png.asset.json";
 
 const links = [
   { to: "/", label: "Início" },
-  { to: "/series", label: "Séries" },
-  { to: "/filmes", label: "Filmes" },
-  { to: "/bombando", label: "Bombando" },
   { to: "/minha-lista", label: "Minha lista" },
 ] as const;
 
@@ -122,12 +119,12 @@ export function Navbar() {
           </div>
           <div className="relative">
             <button ref={profileButtonRef} className="flex items-center gap-1" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); setSearchOpen(false); setMenuOpen(false); }} aria-label="Menu do perfil" aria-expanded={profileOpen}>
-              <img src={profile.url} alt="Perfil de Mateus" className="size-8 rounded-sm object-cover" />
+              <img src={profile.url} alt="Perfil de Megan" className="size-8 rounded-sm object-cover" />
               <ChevronDown size={14} className={`hidden transition-transform duration-500 sm:block ${profileOpen ? "rotate-180" : ""}`} />
             </button>
             {profileOpen && (
               <div className="popover-enter absolute right-0 top-11 w-48 border border-border bg-popover/95 py-2 text-sm text-popover-foreground shadow-2xl backdrop-blur-xl">
-                <p className="border-b border-border px-4 py-2 font-semibold">Mateus</p>
+                <p className="border-b border-border px-4 py-2 font-semibold">Megan</p>
                 <Link to="/minha-lista" onClick={() => setProfileOpen(false)} className="block px-4 py-2 hover:underline">Minha lista</Link>
               </div>
             )}

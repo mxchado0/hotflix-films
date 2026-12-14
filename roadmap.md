@@ -30,3 +30,7 @@
 - [x] Renomear Megan O Começo para Hot Mortais, usar /titulo/hot-mortais e atualizar a descrição.
 - [x] Colocar a prévia enviada e a nova capa no /titulo/hot-mortais.
 - [x] Adicionar Hot Mortais na fileira "Só na HOTFLIX" da página inicial.
+- [x] Renomear Os Suspeitos para Os Sus-Peitos, atualizar a descrição e colocar a prévia enviada.
+- [x] Criar um zip do site todo.
+- [x] Remover as abas Bombando, Filmes e Séries da navegação, deixando só Início e Minha lista.
+- [x] Colocar a imagem enviada como ícone do perfil e mudar o nome do perfil para Megan.

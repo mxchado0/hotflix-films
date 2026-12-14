@@ -165,4 +165,14 @@ describe("Catálogo", () => {
     expect(soloOnHotflix.map((item) => item.id)).toContain("jogos-mortais");
     expect(soloOnHotflix.length).toBeLessThanOrEqual(8);
   });
+
+  it("renomeia Os Suspeitos como Os Sus-Peitos mantendo o ID e o endereço", () => {
+    expect(getTitle("os-suspeitos")?.title).toBe("Os Sus-Peitos");
+    expect(getTitle("os-suspeitos")?.description).toBe(
+      "Depois que sua modelo escalar 10mil em um dia, o homem decide pegar tudo e ir embora com o dinheiro sem ela,",
+    );
+    expect(searchCatalog("Os Sus-Peitos").map((item) => item.id)).toEqual(["os-suspeitos"]);
+    expect(searchCatalog("Os Suspeitos")).toEqual([]);
+    expect(getTitleSlug("os-suspeitos")).toBe("os-suspeitos");
+  });
 });

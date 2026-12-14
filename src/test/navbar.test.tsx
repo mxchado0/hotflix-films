@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AnchorHTMLAttributes } from "react";
 import { Navbar } from "@/components/hotflix/Navbar";
@@ -27,5 +27,23 @@ describe("Menus de navegação", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveFocus();
+  });
+
+  it("mostra apenas Início e Minha lista na navegação principal", () => {
+    render(<Navbar />);
+    const nav = screen.getByRole("navigation", { name: "Navegação principal" });
+    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual(["Início", "Minha lista"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
+    const mobileNav = screen.getByRole("navigation", { name: "Navegação móvel" });
+    expect(within(mobileNav).getAllByRole("link").map((link) => link.textContent)).toEqual(["Início", "Minha lista"]);
+  });
+
+  it("usa Megan como nome e foto do perfil", () => {
+    render(<Navbar />);
+    expect(screen.getByRole("img", { name: "Perfil de Megan" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Menu do perfil" }));
+    expect(screen.getByText("Megan")).toBeInTheDocument();
+    expect(screen.queryByText("Mateus")).not.toBeInTheDocument();
   });
 });

@@ -22,6 +22,7 @@ import djobLivrePreview from "@/assets/catalog/djob-livre-preview.mp4.asset.json
 import tropaDoHotPreview from "@/assets/catalog/tropa-do-hot-preview.mp4.asset.json";
 import hotDeMestrePreview from "@/assets/catalog/hot-de-mestre-preview.mp4.asset.json";
 import hotMortaisPreview from "@/assets/catalog/hot-mortais-preview.mp4.asset.json";
+import osSusPeitosPreview from "@/assets/catalog/os-sus-peitos-preview.mp4.asset.json";
 
 const titlePreviews: Record<string, string> = {
   "lucifer": meganPreview.url,
@@ -34,6 +35,7 @@ const titlePreviews: Record<string, string> = {
   "tropa-de-elite": tropaDoHotPreview.url,
   "truque-de-mestre": hotDeMestrePreview.url,
   "jogos-mortais": hotMortaisPreview.url,
+  "os-suspeitos": osSusPeitosPreview.url,
 };
 
 const detailsCovers: Record<string, string> = {

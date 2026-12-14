@@ -40,14 +40,14 @@ export interface CatalogTitle {
 export const movies: CatalogTitle[] = [
   {
     id: "os-suspeitos",
-    title: "Os Suspeitos",
+    title: "Os Sus-Peitos",
     type: "filme",
     year: 2013,
     duration: "2h33m",
     match: 81,
     age: "16",
     image: osSuspeitos.url,
-    description: "Depois que sua filha de seis anos e uma amiga são sequestradas, um carpinteiro de Boston decide fazer justiça com as próprias mãos.",
+    description: "Depois que sua modelo escalar 10mil em um dia, o homem decide pegar tudo e ir embora com o dinheiro sem ela,",
     cast: "Megan, Mateus Kraken",
     genres: ["Drama", "Suspense", "Mistério"],
     moods: ["Sinistro", "Psicológico", "Suspense no ar"],
