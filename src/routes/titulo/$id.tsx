@@ -21,6 +21,7 @@ import crepusculoPreview from "@/assets/catalog/crepusculo-preview.mp4.asset.jso
 import djobLivrePreview from "@/assets/catalog/djob-livre-preview.mp4.asset.json";
 import tropaDoHotPreview from "@/assets/catalog/tropa-do-hot-preview.mp4.asset.json";
 import hotDeMestrePreview from "@/assets/catalog/hot-de-mestre-preview.mp4.asset.json";
+import hotMortaisPreview from "@/assets/catalog/hot-mortais-preview.mp4.asset.json";
 
 const titlePreviews: Record<string, string> = {
   "lucifer": meganPreview.url,
@@ -32,6 +33,7 @@ const titlePreviews: Record<string, string> = {
   "django-livre": djobLivrePreview.url,
   "tropa-de-elite": tropaDoHotPreview.url,
   "truque-de-mestre": hotDeMestrePreview.url,
+  "jogos-mortais": hotMortaisPreview.url,
 };
 
 const detailsCovers: Record<string, string> = {
@@ -79,7 +81,7 @@ function TitleDetailsPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
       <section className="relative flex min-h-[68vh] items-end overflow-hidden">
-        <img src={detailsCovers[item.id] ?? item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className={`absolute inset-0 size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
+        <img src={detailsCovers[item.id] ?? item.image} alt={`Cena de ${item.title}`} fetchPriority="high" width={1365} height={768} className="absolute inset-0 size-full object-cover" />
         {preview && <TitlePreview key={item.id} active={pathname === `/titulo/${getTitleSlug(item.id)}`} src={preview} poster={detailsCovers[item.id] ?? item.image} title={item.title} />}
         <div className="details-gradient pointer-events-none absolute inset-0" />
         <div className="relative z-10 w-full max-w-4xl px-4 pb-16 pt-32 md:px-12">

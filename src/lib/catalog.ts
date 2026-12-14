@@ -11,7 +11,7 @@ import breakingBad from "@/assets/catalog/breaking-hot-cover.png.asset.json";
 import elaRealCover from "@/assets/catalog/ela-real-cover.png.asset.json";
 import mestreDoAr from "@/assets/catalog/avatar-ultimo-mestre-do-ar-cover.png.asset.json";
 import walkingDead from "@/assets/catalog/the-walking-hot-cover.png.asset.json";
-import meganCover from "@/assets/catalog/megan-o-comeco-cover.png.asset.json";
+import meganCover from "@/assets/catalog/hot-mortais-cover.png.asset.json";
 import top1 from "@/assets/catalog/top-one-portrait.png.asset.json";
 import top2 from "@/assets/catalog/top-two-portrait.png.asset.json";
 import top3 from "@/assets/catalog/top-three-portrait.png.asset.json";
@@ -322,6 +322,9 @@ const extraTopTitles: CatalogTitle[] = [
 ];
 
 export const catalog = [...movies, ...series, ...extraTopTitles];
+export const soloOnHotflix = [...series, ...movies.filter((item) => item.id === "jogos-mortais")]
+  .sort((a, b) => b.match - a.match)
+  .slice(0, 8);
 export const topTenIds = [
   "luis-miguel",
   "lucifer",

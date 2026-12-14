@@ -11,7 +11,7 @@ import meganPoster from "@/assets/catalog/megan-background-short-poster.jpg.asse
 import { Navbar } from "@/components/hotflix/Navbar";
 import { TitleRow } from "@/components/hotflix/TitleRow";
 import { TopTenRow } from "@/components/hotflix/TopTenRow";
-import { movies, series } from "@/lib/catalog";
+import { movies, series, soloOnHotflix } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,7 +84,7 @@ function Index() {
           <TopTenRow />
           <TitleRow title="Filmes lançados recentemente" items={movies.filter((item) => item.id !== "jogos-mortais").slice(0, 10)} />
           <TitleRow title="Séries lançadas recentemente" items={series.slice(0, 10)} />
-          <TitleRow title="Só na HOTFLIX" items={[...series].sort((a, b) => b.match - a.match).slice(0, 8)} />
+          <TitleRow title="Só na HOTFLIX" items={soloOnHotflix} />
         </div>
       </div>
 

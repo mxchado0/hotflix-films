@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog, movies, series, topTen, getTitle, getTitleSlug, searchCatalog } from "@/lib/catalog";
+import { catalog, movies, series, topTen, soloOnHotflix, getTitle, getTitleSlug, searchCatalog } from "@/lib/catalog";
+import hotMortaisCover from "@/assets/catalog/hot-mortais-cover.png.asset.json";
 
 describe("Catálogo", () => {
   it.each([
@@ -150,6 +151,7 @@ describe("Catálogo", () => {
       "Uma modelo de Inteligencia artifical se revolta contra humanos, e faz com que eles fiquem presos em seus conteudos.",
     );
     expect(getTitle("jogos-mortais")?.language).toBe("Português");
+    expect(getTitle("jogos-mortais")?.image).toBe(hotMortaisCover.url);
   });
 
   it("usa hot-mortais preservando o ID e os acessos anteriores", () => {
@@ -157,5 +159,10 @@ describe("Catálogo", () => {
     expect(getTitle("hot-mortais")).toBe(getTitle("jogos-mortais"));
     expect(getTitle("hot-mortais")?.id).toBe("jogos-mortais");
     expect(getTitle("hot-mortais")?.title).toBe("Hot Mortais");
+  });
+
+  it("inclui Hot Mortais na fileira Só na HOTFLIX", () => {
+    expect(soloOnHotflix.map((item) => item.id)).toContain("jogos-mortais");
+    expect(soloOnHotflix.length).toBeLessThanOrEqual(8);
   });
 });

@@ -12,7 +12,7 @@ export function TitleCard({ item, showMeta = false }: { item: CatalogTitle; show
     <article className="motion-card group relative w-full shrink-0">
       <Link to="/titulo/$id" params={{ id: getTitleSlug(item.id) }} className="motion-card-surface block overflow-hidden rounded-sm bg-card focus:outline-none focus:ring-2 focus:ring-ring">
         <div className="relative aspect-video overflow-hidden">
-          <img src={item.image} alt={`Capa de ${item.title}`} loading="lazy" className={`motion-card-image size-full object-cover ${item.id === "jogos-mortais" ? "brightness-75" : ""}`} />
+          <img src={item.image} alt={`Capa de ${item.title}`} loading="lazy" className="motion-card-image size-full object-cover" />
           <div className="motion-card-gradient card-gradient absolute inset-0 opacity-70 group-hover:opacity-100" />
           <div className="motion-card-info absolute inset-x-0 bottom-0 p-2 opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0 sm:p-3">
             <p className="line-clamp-2 text-sm font-semibold text-foreground">{item.title}</p>
