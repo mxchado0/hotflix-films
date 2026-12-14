@@ -36,3 +36,4 @@
 - [x] Colocar a imagem enviada como ícone do perfil e mudar o nome do perfil para Megan.
 - [x] Adicionar os botões Comunidade Telegram e Plataforma Megan no menu do perfil.
 - [x] Criar o título Rauls do HO7 em /titulo/rauls-do-hot e a aba Exclusivos HOTFLIX ao lado de Minha lista.
+- [x] Colocar a imagem enviada como capa grande da página de Rauls do HO7.
