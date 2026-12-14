@@ -14,10 +14,12 @@ import hauntedCover from "@/assets/catalog/haunted-details-money.png.asset.json"
 import saraCover from "@/assets/catalog/sara-details-trio.png.asset.json";
 import meganPreview from "@/assets/catalog/megan-preview.mp4.asset.json";
 import betterCallPreview from "@/assets/catalog/better-call-megan-preview.mp4.asset.json";
+import breakingHotPreview from "@/assets/catalog/breaking-hot-preview.mp4.asset.json";
 
 const titlePreviews: Record<string, string> = {
   "lucifer": meganPreview.url,
   "better-call-saul": betterCallPreview.url,
+  "breaking-bad": breakingHotPreview.url,
 };
 
 const detailsCovers: Record<string, string> = {

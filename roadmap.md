@@ -19,3 +19,4 @@
 - [x] Remover Círculo de Fogo do catálogo.
 - [x] Trocar as capas de Tropa de Elite, Truque de Mestre, Crepúsculo, Os Suspeitos, Better Call Saul, Jogos Vorazes, The Walking Dead, Breaking Bad, Django Livre e Avatar.
 - [x] Renomear Breaking Bad para Breaking Hot, mudar o endereço para /titulo/breaking-hot e atualizar a descrição.
+- [x] Colocar a prévia enviada no /titulo/breaking-hot.
