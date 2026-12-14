@@ -160,14 +160,14 @@ export const movies: CatalogTitle[] = [
   },
   {
     id: "jogos-mortais",
-    title: "Megan O Começo",
+    title: "Hot Mortais",
     type: "filme",
     year: 0,
     duration: "Duração não informada",
     match: 91,
     age: "18",
     image: meganCover.url,
-    description: "Acompanhe uma jornada de um ex-CLT que largou tudo para viver do digital, depois de tentar todos os caminhos descobriu o nicho hot e hoje fatura 1K por dia com modelos de IA.",
+    description: "Uma modelo de Inteligencia artifical se revolta contra humanos, e faz com que eles fiquem presos em seus conteudos.",
     cast: "Megan, Mateus Kraken",
     genres: [],
     moods: [],
@@ -343,6 +343,7 @@ export function getTitleSlug(id: string) {
   if (id === "django-livre") return "djob-livre";
   if (id === "tropa-de-elite") return "tropa-do-hot";
   if (id === "truque-de-mestre") return "hot-de-mestre";
+  if (id === "jogos-mortais") return "hot-mortais";
   return id === "lucifer" ? "megan" : id;
 }
 

@@ -54,22 +54,22 @@ function Index() {
       <Navbar />
 
       <div className="home-content">
-        <section className="relative flex min-h-[78vh] items-center overflow-hidden" aria-label="Destaque: Megan O Começo">
+        <section className="relative flex min-h-[78vh] items-center overflow-hidden" aria-label="Destaque: Hot Mortais">
           <video className="home-hero-media absolute inset-0 size-full object-cover" autoPlay loop muted playsInline poster={meganPoster.url} aria-hidden="true" data-testid="background-video">
             <source src={meganBackground.url} type="video/mp4" />
           </video>
           <div className="hero-gradient absolute inset-0" />
           <div className="hero-copy relative z-10 w-full max-w-2xl px-4 pb-32 pt-32 md:px-12 md:pb-24">
-            <img src={meganLogo.url} alt="Megan O Começo" className="mb-4 max-h-52 w-auto max-w-[75vw] object-contain object-left" />
+            <img src={meganLogo.url} alt="Hot Mortais" className="mb-4 max-h-52 w-auto max-w-[75vw] object-contain object-left" />
             <p className="mb-4 text-xl font-semibold uppercase tracking-widest md:text-2xl">O Começo</p>
             <p className="max-w-xl text-base font-medium leading-relaxed text-foreground [text-shadow:0_2px_8px_var(--background)] md:text-xl">
-              Acompanhe uma jornada de um ex-CLT que largou tudo para viver do digital, depois de tentar todos os caminhos descobriu o nicho hot e hoje fatura 1K por dia com modelos de IA.
+              Uma modelo de Inteligencia artifical se revolta contra humanos, e faz com que eles fiquem presos em seus conteudos.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button onClick={openPlayer} className="inline-flex items-center gap-3 rounded-sm bg-foreground px-6 py-3 text-base font-bold text-background transition-colors hover:bg-muted-foreground md:px-8 md:text-lg">
                 <Play className="fill-current" size={24} /> Assistir
               </button>
-              <Link to="/titulo/$id" params={{ id: "jogos-mortais" }} className="inline-flex items-center gap-3 rounded-sm bg-secondary/80 px-6 py-3 text-base font-bold text-secondary-foreground backdrop-blur-sm transition-colors hover:bg-secondary md:px-8 md:text-lg">
+              <Link to="/titulo/$id" params={{ id: "hot-mortais" }} className="inline-flex items-center gap-3 rounded-sm bg-secondary/80 px-6 py-3 text-base font-bold text-secondary-foreground backdrop-blur-sm transition-colors hover:bg-secondary md:px-8 md:text-lg">
                 <Info size={25} /> Mais informações
               </Link>
             </div>

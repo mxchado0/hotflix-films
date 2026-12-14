@@ -141,9 +141,21 @@ describe("Catálogo", () => {
     expect(getTitle("lucifer")?.cast).toBe("Megan, Mateus Kraken");
   });
 
-  it("encontra o título renomeado como Megan O Começo", () => {
-    expect(searchCatalog("Megan O Começo").map((item) => item.id)).toEqual(["jogos-mortais"]);
+  it("encontra o título renomeado como Hot Mortais", () => {
+    expect(searchCatalog("Hot Mortais").map((item) => item.id)).toEqual(["jogos-mortais"]);
+    expect(searchCatalog("Megan O Começo")).toEqual([]);
     expect(searchCatalog("Jogos Mortais")).toEqual([]);
-    expect(getTitle("jogos-mortais")?.title).toBe("Megan O Começo");
+    expect(getTitle("jogos-mortais")?.title).toBe("Hot Mortais");
+    expect(getTitle("jogos-mortais")?.description).toBe(
+      "Uma modelo de Inteligencia artifical se revolta contra humanos, e faz com que eles fiquem presos em seus conteudos.",
+    );
+    expect(getTitle("jogos-mortais")?.language).toBe("Português");
+  });
+
+  it("usa hot-mortais preservando o ID e os acessos anteriores", () => {
+    expect(getTitleSlug("jogos-mortais")).toBe("hot-mortais");
+    expect(getTitle("hot-mortais")).toBe(getTitle("jogos-mortais"));
+    expect(getTitle("hot-mortais")?.id).toBe("jogos-mortais");
+    expect(getTitle("hot-mortais")?.title).toBe("Hot Mortais");
   });
 });

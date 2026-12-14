@@ -27,3 +27,4 @@
 - [x] Renomear Tropa de Elite para Tropa do Hot, usar /titulo/tropa-do-hot e adicionar descrição e prévia enviadas.
 - [x] Trocar a descrição de Tropa do Hot para a versão com "operação de hot".
 - [x] Renomear Truque de Mestre para Hot de Mestre, usar /titulo/hot-de-mestre, manter a descrição enviada e colocar a prévia em vídeo.
+- [x] Renomear Megan O Começo para Hot Mortais, usar /titulo/hot-mortais e atualizar a descrição.
